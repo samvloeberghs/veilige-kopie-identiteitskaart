@@ -120,10 +120,24 @@
   overflow: hidden;
   position: relative;
 
+  // `cover` + the CARD_ASPECT container: the visible area is exactly what computeCardCrop() assumes.
   &__video {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    padding: 0;
-    border-radius: $gridunit;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__hint {
+    position: absolute;
+    z-index: 1;
+    top: $gridunit;
+    left: 0;
+    right: 0;
+    color: white;
+    font-size: 0.85em;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
   }
 
   &__preview-loading {

@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ImageHandlingService } from '../../services/image-handling.service';
+import { computeCardCrop } from '../../services/card-crop';
 import { WINDOW } from '../../services/window';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { MatMenuModule } from '@angular/material/menu';
@@ -139,48 +140,48 @@ export default class MakeCopyComponent implements OnDestroy {
             return;
         }
 
-        const player = this.#document.getElementById(`video-${ side }`) as HTMLVideoElement;
         const video = this.#document.getElementById(`video-${ side }`) as HTMLVideoElement;
-        const ratio = 16 / 10;
-        const newWidth = video.videoWidth;
-        const newHeight = newWidth / ratio;
-        const xOffset = video.videoWidth > newWidth ? (newWidth - video.videoWidth) / 2 : 0;
-        const yOffset = video.videoHeight > newHeight ? (newHeight - video.videoHeight) / 2 : 0;
-        const videoWidth = video.videoWidth;
-        const videoHeight = video.videoHeight;
-
-        let sideText = 'Voorkant';
-        if (side === 'back') {
-            sideText = 'Achterkant';
-        }
-
+        const sideText = side === 'back' ? 'Achterkant' : 'Voorkant';
         const fullReason = `(${ this.now.toLocaleDateString() } - ${ sideText }) - Reden kopie: ${ this.reason }`;
-        this.#imageHandlingService.start('#ffffff', 0.5, 1.4, 2, this.reason, fullReason, player, newWidth, newHeight, xOffset, yOffset, videoWidth, videoHeight);
 
-        // save the state
-        this.state[side].photoUrl = this.#imageHandlingService.getDataURL();
+        this.state[side].photoUrl = this.#imageHandlingService.renderCopy({
+            source: video,
+            crop: computeCardCrop(video.videoWidth, video.videoHeight),
+            watermarkText: this.reason,
+            descriptiveText: fullReason,
+        });
         this.state[side].showPhoto = true;
         this.state[side].showScanPreview = false;
         this.state[side].mediaStream?.getTracks().forEach((track) => track.stop());
     }
 
-    downloadCombo(type: 'image' | 'pdf'): void {
-        const objectURLFront = this.state['front'].photoUrl as string;
-        const objectURLBack = this.state['back'].photoUrl as string;
-        const fileName = `${ (new Date()).toISOString() }.jpg`;
+    async downloadCombo(type: 'image' | 'pdf'): Promise<void> {
+        const [front, back] = await Promise.all([
+            this.#loadImage(this.state['front'].photoUrl as string),
+            this.#loadImage(this.state['back'].photoUrl as string),
+        ]);
 
-        const canvas = document.createElement('canvas');
-        canvas.width = 640;
-        canvas.height = 896;
+        // Stack both sides at full resolution; scale the back to the width of the front if they differ.
+        const width = front.naturalWidth;
+        const backHeight = Math.round(back.naturalHeight * width / back.naturalWidth);
+        const canvas = this.#document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = front.naturalHeight + backHeight;
         const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(front, 0, 0);
+        ctx.drawImage(back, 0, front.naturalHeight, width, backHeight);
 
-        const imageFront = new Image();
-        imageFront.src = objectURLFront;
-        ctx.drawImage(imageFront, 0, 0, 640, 448);
-        const imageBack = new Image();
-        imageBack.src = objectURLBack;
-        ctx.drawImage(imageBack, 0, 448, 640, 448);
-        this.#createLinkAndDownload(canvas.toDataURL('image/jpeg'), fileName);
+        const fileName = `${ (new Date()).toISOString() }.jpg`;
+        const description = `(${ this.now.toLocaleDateString() } - Voorkant en achterkant) - Reden kopie: ${ this.reason }`;
+        this.#createLinkAndDownload(this.#imageHandlingService.toJpegWithExif(canvas, description), fileName);
+    }
+
+    async #loadImage(src: string): Promise<HTMLImageElement> {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image;
     }
 
     #showPreview(side: 'front' | 'back'): void {
@@ -189,22 +190,29 @@ export default class MakeCopyComponent implements OnDestroy {
         // only be visible after the next render cycle
         setTimeout(() => {
             const player = this.#document.getElementById(`video-${ side }`) as HTMLVideoElement;
-            const constraints = {
-                video: {
-                    advanced: [{
-                        facingMode: 'environment',
-                        aspectRatio: 16 / 9,
-                        width: 1280,
-                        height: 720,
-                    }],
-                }
-            };
+            // `ideal` lets the browser pick the closest supported resolution instead of silently falling back to 640x480.
+            const resolution = { width: { ideal: 3840 }, height: { ideal: 2160 } };
 
-            navigator.mediaDevices.getUserMedia(constraints).then((stream) => {
-                this.state[side].mediaStream = stream;
-                player.srcObject = stream;
-                this.state[side].showScanPreviewLoading = false;
-            });
+            navigator.mediaDevices.getUserMedia({ video: { ...resolution, facingMode: { exact: 'environment' } } })
+                .catch((error: DOMException) => {
+                    // No rear camera (e.g. a laptop webcam): use the default camera, still at the highest resolution.
+                    if (error.name === 'OverconstrainedError' || error.name === 'NotFoundError') {
+                        return navigator.mediaDevices.getUserMedia({ video: resolution });
+                    }
+                    throw error;
+                })
+                .then((stream) => {
+                    this.state[side].mediaStream = stream;
+                    // Only allow capturing once frames arrive: before that videoWidth/videoHeight are 0.
+                    player.addEventListener('loadeddata', () => this.state[side].showScanPreviewLoading = false, { once: true });
+                    player.srcObject = stream;
+                })
+                .catch(() => {
+                    this.state[side].showScanPreview = false;
+                    this.#matSnackBar.open('Camera niet beschikbaar of geen toestemming gegeven', 'Sluit', {
+                        duration: 10000,
+                    });
+                });
         });
     }
 

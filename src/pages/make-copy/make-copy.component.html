@@ -68,6 +68,7 @@
             <div class="video-container" id="video-container-front">
               <video id="video-front" class="video-container__video" autoplay webkit-playsinline
               playsinline></video>
+              <span class="video-container__hint" aria-hidden="true">Plaats de kaart binnen het kader</span>
               @if (!state.front.showScanPreviewLoading) {
                 <button type="button" aria-label="Neem scan voorkant"
                   (click)="takePicture('front')"
@@ -137,6 +138,7 @@
             <div class="video-container" id="video-container-back">
               <video id="video-back" class="video-container__video" autoplay webkit-playsinline
               playsinline></video>
+              <span class="video-container__hint" aria-hidden="true">Plaats de kaart binnen het kader</span>
               @if (!state.back.showScanPreviewLoading) {
                 <button type="button" aria-label="Neem scan achterkant"
                   (click)="takePicture('back')"
