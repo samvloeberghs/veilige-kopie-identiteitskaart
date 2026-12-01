@@ -1,0 +1,13 @@
+{
+  "migrations": [
+    {
+      "version": "22.3.0",
+      "factory": "./use-library-builder/migration",
+      "description": "Migrate library projects from 'ng-packagr' to the new '@angular/build:library' builder.",
+      "optional": true,
+      "recommended": false,
+      "package": "@angular/cli",
+      "name": "use-library-builder"
+    }
+  ]
+}
