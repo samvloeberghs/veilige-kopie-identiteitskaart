@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="nl-BE" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="app.nav.open" datatype="html">
+        <source>Navigatie openen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.toolbar.title" datatype="html">
+        <source>Veilige Kopie ID-kaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.logo.alt" datatype="html">
+        <source>Logo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.nav.home" datatype="html">
+        <source>Startpagina</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.nav.makeCopy" datatype="html">
+        <source>Kopie maken van ID-kaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">31,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.nav.about" datatype="html">
+        <source>Over deze applicatie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.nav.disclaimer" datatype="html">
+        <source>Disclaimer &amp; Privacy Policy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.version" datatype="html">
+        <source> Versie: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{currentVersionSignal()}}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">59,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.footer.disclaimer" datatype="html">
+        <source>Disclaimer &amp; privacy policy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">72,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.update.message" datatype="html">
+        <source>Nieuwe versie beschikbaar</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.ts</context>
+          <context context-type="linenumber">114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="app.update.action" datatype="html">
+        <source>Vernieuwen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.ts</context>
+          <context context-type="linenumber">115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.home.title" datatype="html">
+        <source>Startpagina - Veilige Kopie Identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.home.seoTitle" datatype="html">
+        <source>Veilige Kopie Identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.home.description" datatype="html">
+        <source>Gebruik onze tool voor het aanmaken van een kopie van je identiteitskaart, of ander waardevol document, door het toevoegen van een watermerk en/of uitwissen van gevoelige of onnodig te delen informatie.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.about.title" datatype="html">
+        <source>Over deze applicatie - Veilige Kopie Identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.about.seoTitle" datatype="html">
+        <source>Over deze applicatie - Veilige Kopie Identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.about.description" datatype="html">
+        <source>Lees meer over de oorsprong, inspiratie en geboorte van de applicatie.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.makeCopy.title" datatype="html">
+        <source>Kopie maken - Veilige Kopie Identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.makeCopy.seoTitle" datatype="html">
+        <source>Kopie maken - Veilige Kopie Identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.makeCopy.description" datatype="html">
+        <source>Je gegevens zijn veilig. Er worden geen cookies gebruikt en al je data wordt lokaal verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.disclaimer.title" datatype="html">
+        <source>Disclaimer &amp; privacy policy - Veilige Kopie Identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.disclaimer.seoTitle" datatype="html">
+        <source>Disclaimer &amp; Privacy Policy - Veilige Kopie Identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.disclaimer.description" datatype="html">
+        <source>De applicatie werkt onder andere door het toevoegen van een watermerk over de kopies van de identiteitskaart of ander document. Deze techniek beperkt het gebruik van deze kopies bij een eventueel datalek of malafide verkoop van gegevens, maar sluit het zeker niet uit.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.origin.title" datatype="html">
+        <source>De oorsprong</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.origin.text1" datatype="html">
+        <source> De oorsprong van deze applicatie ligt bij mijn vriendengroep. Elk jaar gaan we een- of tweemaal op weekend. Deze weekends hebben een thema en in december 2023 was het thema &quot;Fraternity clubs&quot;. We worden al wat ouder en serieuzer, dus is dat tegenwoordig wat minder drinken en wat meer inhoud. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">5,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.origin.text2" datatype="html">
+        <source> Bij deze editie stond levenslang leren centraal, en één van de sessies bestond uit het <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>creëren van bewustzijn rond cyberveiligheid en phishing<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. En meer bepaald hoe je je ertegen kunt wapenen. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">11,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.inspiration.title" datatype="html">
+        <source>De inspiratie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.inspiration.text1" datatype="html">
+        <source> Dus ging ik op zoek naar interessant materiaal en verzamelde tips &amp; tricks. Tijdens deze zoektocht kwam ik uit op de blogpost van de gekende blogger Herman Maes omtrent <x id="START_LINK" ctype="x-a" equiv-text="&lt;a
+            class=&quot;link&quot; href=&quot;https://www.dailybits.be/item/identiteitskaart-controleren-doorsturen/&quot; target=&quot;_blank&quot;
+            rel=&quot;noopener&quot;&gt;"/>het veilig doorsturen van een kopie van je identiteitskaart<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">17,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.inspiration.text2" datatype="html">
+        <source> In deze blogpost wordt naast nog wat andere zaken verwezen naar een applicatie van de Nederlandse overheid die het toelaat om op een veiligere manier kopies te maken van een identiteitskaart ter registratie bij bepaalde (online) services die hierom vragen. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">24,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.birth.title" datatype="html">
+        <source>De geboorte</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.birth.text1" datatype="html">
+        <source> Al lang is ontdekken en uitzoeken deel van mijn identiteit als ingenieur. Er zijn al Belgische oplossingen voor dit probleem, maar waar het bij mij persoonlijk hoofdzakelijk rond draait is experimenteren en scherp blijven. En dus besloot ik om zelf een applicatie te bouwen met gelijkaardige functionaliteiten, maar op mijn eigen manier. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">32,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.birth.text2" datatype="html">
+        <source> Met dit project kan ik bepaalde webtechnologie (opnieuw) onder de knie krijgen en tegelijkertijd een handige tool aanbieden aan iedereen. De tool is dus hoofdzakelijk een lopend experiment, maar zeker al wel functioneel. Dus moest je vragen hebben of suggesties ter verbetering, laat het mij zeker weten. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">38,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.signature.linkTitle" datatype="html">
+        <source>Link naar website van Sam Vloeberghs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.signature.imgAlt" datatype="html">
+        <source>Profielfoto van Sam Vloeberghs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.signature.text" datatype="html">
+        <source> Bedankt voor het lezen, groeten! <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Sam Vloeberghs<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/about/about.component.html</context>
+          <context context-type="linenumber">51,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.privacy.title" datatype="html">
+        <source>Privacy policy</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.privacy.text" datatype="html">
+        <source> Er worden geen cookies gebruikt en al je data wordt lokaal verwerkt in de applicatie. Er worden geen gegevens verstuurd over het internet naar een externe server. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">7,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.notWatertight.title" datatype="html">
+        <source>Niet waterdicht</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.notWatertight.text" datatype="html">
+        <source> De applicatie werkt onder andere door het toevoegen van een watermerk over de kopies van de identiteitskaart of ander document. Deze techniek beperkt het gebruik van deze kopies bij een eventueel datalek of malafide verkoop van gegevens, maar sluit het zeker niet uit. Enkele tips die eventueel misbruik extra kunnen helpen beperken: </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">13,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.tips.reputation" datatype="html">
+        <source>Onderzoek de reputatie van het bedrijf door bijvoorbeeld online reviews. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Wees kritisch<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Betreft het een overheidsbedrijf of een private instantie? Is het een nieuw bedrijf / speler op de markt of een gevestigde waarde? </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.tips.limitTime" datatype="html">
+        <source>Beperk de beschikbaarheid van je document in de tijd door bijvoorbeeld tijdelijke / eenmalige toegang te geven via een <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://support.1password.com/share-items/&quot; target=&quot;_blank&quot; class=&quot;link&quot;&gt;"/>deelservice zoals deze van 1Password<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">24,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.contact.title" datatype="html">
+        <source>Contactgegevens</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">31,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.contact.text" datatype="html">
+        <source> Deze applicatie wordt ontwikkeld door <x id="START_LINK" ctype="x-a" equiv-text="&lt;a class=&quot;link&quot; href=&quot;https://samvloeberghs.be&quot; target=&quot;_blank&quot;
+                                                 rel=&quot;noopener&quot;&gt;"/>Sam Vloeberghs<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. Heb je vragen? Neem dan contact op via de kanalen op de website van Sam Vloeberghs. De volledige broncode van deze applicatie is beschikbaar ter inzage op <x id="START_LINK_1" equiv-text="&lt;a
+            href=&quot;https://github.com/samvloeberghs/veilige-kopie-identiteitskaart&quot; class=&quot;link&quot;
+            target=&quot;_blank&quot;
+            rel=&quot;noopener&quot;&gt;"/>GitHub<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">34,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.software.title" datatype="html">
+        <source>Gebruikte software</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">43,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.software.text" datatype="html">
+        <source> Deze applicatie maakt gebruik van de volgende software: </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">46,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="disclaimer.software.angularRelated" datatype="html">
+        <source>&amp; gerelateerde technologieën</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
+          <context context-type="linenumber">50,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.title" datatype="html">
+        <source>Welkom op de handige &quot;<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Veilige kopie ID-kaart<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>&quot; applicatie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.intro" datatype="html">
+        <source> Bij het aanmaken van een account bij heel wat online services wordt er gevraagd om een kopie van je identiteitskaart. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Deze applicatie helpt je om een veilige kopie te maken van je identiteitskaart <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> of ander privacygevoelig document. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">4,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.howItWorks.title" datatype="html">
+        <source>Hoe werkt het?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.howItWorks.text" datatype="html">
+        <source> De applicatie werkt onder andere door het toevoegen van een watermerk aan de scan. Dit watermerk bevat de reden voor de kopie en optioneel een geldigheidsdatum. Op deze manier <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>limiteer je het gebruik van de kopie<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> tot een bepaalde reden en zelfs een bepaalde datum. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">11,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="common.dataSafe" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Je gegevens zijn veilig<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>: er worden geen cookies gebruikt en al je data wordt lokaal verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">43,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.steps.title" datatype="html">
+        <source>Stappenplan</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.steps.reason" datatype="html">
+        <source>Je geeft een zo specifiek mogelijke reden op voor het maken van de kopie door ook aan te geven in welke periode de kopie geldig is. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">26,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.steps.scan" datatype="html">
+        <source>Je neemt een foto/scan van de voorkant en/of de achterkant van je identiteitskaart.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.steps.download" datatype="html">
+        <source>Je downloadt de scans en gebruikt deze ter verificatie van je identiteit bij de relevante service.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">30,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.start.title" datatype="html">
+        <source>Ga meteen van start</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">34,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.start.label" datatype="html">
+        <source> Begin met het opgeven van de reden voor het maken van de kopie: </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="common.reasonPlaceholder" datatype="html">
+        <source>Bijvoorbeeld: &quot;Openen van een rekening bij ING bank in januari 2024&quot;. Opgelet: hoe specifieker, hoe beter!</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.start.button" datatype="html">
+        <source>Starten</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/home/home.component.html</context>
+          <context context-type="linenumber">51,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.title" datatype="html">
+        <source>Kopie maken</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.step.reason" datatype="html">
+        <source>Reden</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.reason.label" datatype="html">
+        <source>Reden voor de kopie</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.reason.hint" datatype="html">
+        <source>Min 10, max 75 karakters.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.reason.required" datatype="html">
+        <source>Reden is <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>verplicht<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> (10-75 karakters) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.reason.minlength" datatype="html">
+        <source>Reden moet minstens 10 karakters bevatten </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">26,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.reason.maxlength" datatype="html">
+        <source>Reden mag maximaal 75 karakters bevatten </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">30,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.next" datatype="html">
+        <source>Volgende</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">37,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.step.scan" datatype="html">
+        <source>Kopie identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.front.title" datatype="html">
+        <source>Voorkant document</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.front.placeholder" datatype="html">
+        <source>Klik / duw hier om de voorkant van je identiteitskaart (of ander document) te scannen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">65,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.frameHint" datatype="html">
+        <source>Plaats de kaart binnen het kader</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">72,73</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">142,143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.front.capture" datatype="html">
+        <source>Neem scan voorkant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.front.photoAlt" datatype="html">
+        <source>Foto voorkant identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.front.cancel" datatype="html">
+        <source>Scan voorkant annuleren</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.front.download" datatype="html">
+        <source>Scan voorkant downloaden</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.downloadJpeg" datatype="html">
+        <source>Download als JPEG afbeelding </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">107,109</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">181,183</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">203,206</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.back.title" datatype="html">
+        <source>Achterkant document</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.back.placeholder" datatype="html">
+        <source>Klik / duw hier om de achterkant van je identiteitskaart (of ander document) te scannen</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">135,137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.back.capture" datatype="html">
+        <source>Neem scan achterkant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.back.photoAlt" datatype="html">
+        <source>Foto achterkant identiteitskaart</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">169</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.back.cancel" datatype="html">
+        <source>Scan achterkant annuleren</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.back.download" datatype="html">
+        <source>Scan achterkant downloaden</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">175</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.previous" datatype="html">
+        <source>Vorige</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">196,197</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.downloadBoth" datatype="html">
+        <source>Download beide scans </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
+          <context context-type="linenumber">199,202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.reasonMissing" datatype="html">
+        <source>Reden ontbreekt</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="common.close" datatype="html">
+        <source>Sluit</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">219</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.side.back" datatype="html">
+        <source>Achterkant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">149</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.side.front" datatype="html">
+        <source>Voorkant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.side.both" datatype="html">
+        <source>Voorkant en achterkant</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.copyDescription" datatype="html">
+        <source>(<x id="date" equiv-text="date"/> - <x id="side" equiv-text="sideText"/>) - Reden kopie: <x id="reason" equiv-text="this.reason"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">191</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.cameraUnavailable" datatype="html">
+        <source>Camera niet beschikbaar of geen toestemming gegeven</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">219</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="banner.credit" datatype="html">
+        <source>Kopie genomen via <x id="host" equiv-text="SITE_HOST"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/services/image-handling.service.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

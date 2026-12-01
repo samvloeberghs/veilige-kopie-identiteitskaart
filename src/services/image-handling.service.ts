@@ -1,5 +1,6 @@
 import { inject, Injectable, DOCUMENT } from '@angular/core';
 import { CardCrop } from './card-crop';
+import { SITE_ORIGIN } from '../i18n/sites';
 
 const piexifjs = require('./piexif.js');
 
@@ -13,7 +14,8 @@ const BANNER_DESIGN_WIDTH = 640;
 const BANNER_FONT_SIZE = 15;
 const BANNER_LINE_HEIGHT = 20;
 const BANNER_PADDING = 16;
-const BANNER_CREDIT = 'Kopie genomen via veilige-kopie-identiteitskaart.be';
+const SITE_HOST = new URL(SITE_ORIGIN).host;
+const BANNER_CREDIT = $localize`:@@banner.credit:Kopie genomen via ${ SITE_HOST }:host:`;
 const BANNER_CREDIT_COLOR = '#555555';
 
 const WATERMARK_FONT_SCALE = 1.4;

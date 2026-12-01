@@ -16,6 +16,8 @@ export function app(): express.Express {
   // Extra hosts can be supplied as a comma-separated list via NG_ALLOWED_HOSTS.
   const allowedHosts = [
     'veilige-kopie-identiteitskaart.be',
+    'copie-securisee-carte-identite.be',
+    'secure-copy-of-id.be',
     'localhost',
     ...(process.env['NG_ALLOWED_HOSTS']?.split(',').map((host) => host.trim()).filter(Boolean) ?? []),
   ];

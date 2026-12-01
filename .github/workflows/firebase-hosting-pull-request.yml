@@ -29,7 +29,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm exec nx run-many -t lint test build
+      - run: pnpm exec nx run-many -t lint test
+
+      # One build per language, each deployed to its own Firebase Hosting site (see firebase.json)
+      - run: pnpm run build:sites
 
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
