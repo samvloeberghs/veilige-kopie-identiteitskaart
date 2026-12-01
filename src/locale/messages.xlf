@@ -330,7 +330,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="source.scan.text" datatype="html">
-        <source>Live in de app, met een kader om je kaart in te plaatsen</source>
+        <source>Live in de app, met een kader om je document in te plaatsen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/source-choice/source-choice.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -687,7 +687,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.frameHint" datatype="html">
-        <source>Plaats de kaart binnen het kader</source>
+        <source>Plaats het document binnen het kader</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
           <context context-type="linenumber">68,69</context>

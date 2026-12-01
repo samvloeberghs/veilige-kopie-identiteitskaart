@@ -587,8 +587,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.frameHint" datatype="html">
-        <source>Plaats de kaart binnen het kader</source>
-        <target state="translated">Place the card inside the frame</target>
+        <source>Plaats het document binnen het kader</source>
+        <target state="translated">Place the document inside the frame</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
           <context context-type="linenumber">72,73</context>
@@ -1023,8 +1023,8 @@
         <target state="translated">Scan with camera</target>
       </trans-unit>
       <trans-unit id="source.scan.text" datatype="html">
-        <source>Live in de app, met een kader om je kaart in te plaatsen</source>
-        <target state="translated">Live in the app, with a frame to place your card in</target>
+        <source>Live in de app, met een kader om je document in te plaatsen</source>
+        <target state="translated">Live in the app, with a frame to place your document in</target>
       </trans-unit>
       <trans-unit id="source.photo.title" datatype="html">
         <source>Foto nemen of kiezen</source>
