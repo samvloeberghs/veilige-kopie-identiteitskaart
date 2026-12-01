@@ -571,8 +571,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.step.scan" datatype="html">
-        <source>Kopie identiteitskaart</source>
-        <target state="translated">Copie de la carte d'identité</target>
+        <source>Kopie document</source>
+        <target state="translated">Copie du document</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
           <context context-type="linenumber">48</context>
@@ -935,8 +935,8 @@
         <target state="translated">Exemple verso</target>
       </trans-unit>
       <trans-unit id="makeCopy.step.layout" datatype="html">
-        <source>Type kaart</source>
-        <target state="translated">Type de carte</target>
+        <source>Type document</source>
+        <target state="translated">Type de document</target>
       </trans-unit>
       <trans-unit id="makeCopy.layout.title" datatype="html">
         <source>Welk model is je document?</source>
@@ -1073,6 +1073,14 @@
       <trans-unit id="makeCopy.side.document" datatype="html">
         <source>Document</source>
         <target state="translated">Document</target>
+      </trans-unit>
+      <trans-unit id="redact.info.law.generic" datatype="html">
+        <source>Een organisatie mag alleen de gegevens verwerken die ze echt nodig heeft (AVG). Vraag je af of een kopie echt nodig is: vaak volstaat het om het document te tonen.</source>
+        <target state="translated">Une organisation ne peut traiter que les données dont elle a réellement besoin (RGPD). Demandez-vous si une copie est vraiment nécessaire : souvent, il suffit de montrer le document.</target>
+      </trans-unit>
+      <trans-unit id="redact.info.ask.generic" datatype="html">
+        <source>Vraagt de aanvrager om alle gegevens zichtbaar te laten? Neem dat niet zomaar aan: vraag welke gegevens echt nodig zijn en waarom.</source>
+        <target state="translated">Le demandeur exige que toutes les données restent visibles ? Ne l'acceptez pas d'office : demandez quelles données sont vraiment nécessaires et pourquoi.</target>
       </trans-unit>
     </body>
   </file>

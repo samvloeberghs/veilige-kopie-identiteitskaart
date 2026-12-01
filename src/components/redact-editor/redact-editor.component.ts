@@ -42,6 +42,8 @@ export class RedactEditorComponent {
     readonly presets = input<readonly RedactionPreset[]>([]);
     /** Fields printed on this side, listed in the explainer. */
     readonly fields = input<readonly string[]>([]);
+    /** A Belgian eID: the explainer adds the legal rules and sources that only apply to an ID card. */
+    readonly idCard = input(true);
     readonly redactions = model.required<readonly Redaction[]>();
 
     readonly dpaUrl = DPA_EID_URL;

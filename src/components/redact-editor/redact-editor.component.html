@@ -24,8 +24,13 @@
       <mat-icon class="info__icon">info</mat-icon>
       <span i18n="@@redact.info.title">Welke gegevens maak je best zwart?</span>
     </summary>
-    <p i18n="@@redact.info.law">Een organisatie mag alleen de gegevens verwerken die ze echt nodig heeft (AVG). Een kopie van je identiteitskaart mag ze bovendien alleen vragen als een wet dat voorschrijft, zoals bij een bank. Vaak volstaat het om je kaart te tonen.</p>
-    <p i18n="@@redact.info.ask">Vraagt de aanvrager om alle gegevens zichtbaar te laten? Neem dat niet zomaar aan: vraag welke gegevens echt nodig zijn en waarom. Volgens de Gegevensbeschermingsautoriteit volstaan voor een identificatie meestal je naam, voornaam en kaartnummer.</p>
+    @if (idCard()) {
+      <p i18n="@@redact.info.law">Een organisatie mag alleen de gegevens verwerken die ze echt nodig heeft (AVG). Een kopie van je identiteitskaart mag ze bovendien alleen vragen als een wet dat voorschrijft, zoals bij een bank. Vaak volstaat het om je kaart te tonen.</p>
+      <p i18n="@@redact.info.ask">Vraagt de aanvrager om alle gegevens zichtbaar te laten? Neem dat niet zomaar aan: vraag welke gegevens echt nodig zijn en waarom. Volgens de Gegevensbeschermingsautoriteit volstaan voor een identificatie meestal je naam, voornaam en kaartnummer.</p>
+    } @else {
+      <p i18n="@@redact.info.law.generic">Een organisatie mag alleen de gegevens verwerken die ze echt nodig heeft (AVG). Vraag je af of een kopie echt nodig is: vaak volstaat het om het document te tonen.</p>
+      <p i18n="@@redact.info.ask.generic">Vraagt de aanvrager om alle gegevens zichtbaar te laten? Neem dat niet zomaar aan: vraag welke gegevens echt nodig zijn en waarom.</p>
+    }
     <p i18n="@@redact.info.needed">Maak geen gegevens zwart die echt nodig zijn, anders kan je kopie geweigerd worden.</p>
     @if (fields().length) {
       <p class="info__fields-title" i18n="@@redact.info.fields">Op deze kant staan:</p>
@@ -35,7 +40,9 @@
         }
       </ul>
     }
-    <p i18n="@@redact.info.sources">Meer info: <a class="link" [href]="dpaUrl" target="_blank" rel="noopener">Gegevensbeschermingsautoriteit</a> en <a class="link" [href]="primabookUrl" target="_blank" rel="noopener">Primabook (POD Maatschappelijke Integratie)</a>.</p>
+    @if (idCard()) {
+      <p i18n="@@redact.info.sources">Meer info: <a class="link" [href]="dpaUrl" target="_blank" rel="noopener">Gegevensbeschermingsautoriteit</a> en <a class="link" [href]="primabookUrl" target="_blank" rel="noopener">Primabook (POD Maatschappelijke Integratie)</a>.</p>
+    }
   </details>
 
   <p class="controls__hint" i18n="@@redact.hint">Sleep over de kaart om een zone zwart te maken. Controleer altijd of de zwarte zones de juiste gegevens bedekken.</p>

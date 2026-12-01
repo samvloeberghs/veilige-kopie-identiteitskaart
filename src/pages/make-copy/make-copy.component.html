@@ -42,11 +42,11 @@
       </p>
     </div>
   </mat-step>
-  <mat-step label="Type kaart" i18n-label="@@makeCopy.step.layout" [completed]="!!layoutId" state="layout">
+  <mat-step label="Type document" i18n-label="@@makeCopy.step.layout" [completed]="!!layoutId" state="layout">
     <h3 class="make-copy__sub-title" id="layout-title" i18n="@@makeCopy.layout.title">Welk model is je document?</h3>
     <vki-layout-picker [selected]="layoutId" (selectedChange)="setLayout($event)" />
   </mat-step>
-  <mat-step label="Kopie identiteitskaart" i18n-label="@@makeCopy.step.scan" state="scan">
+  <mat-step label="Kopie document" i18n-label="@@makeCopy.step.scan" state="scan">
     <div class="scan-body">
       @for (side of sides; track side) {
         @let sideState = state[side];
@@ -105,6 +105,7 @@
                 [cancelLabel]="labels.cancel"
                 [presets]="layout?.presets?.[side] ?? []"
                 [fields]="layout?.fields?.[side] ?? []"
+                [idCard]="!isOtherDocument"
                 [redactions]="sideState.redactions"
                 (redactionsChange)="setRedactions(side, $event)"
                 (confirmed)="confirmRedactions(side)"

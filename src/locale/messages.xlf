@@ -242,70 +242,84 @@
         <source>Een organisatie mag alleen de gegevens verwerken die ze echt nodig heeft (AVG). Een kopie van je identiteitskaart mag ze bovendien alleen vragen als een wet dat voorschrijft, zoals bij een bank. Vaak volstaat het om je kaart te tonen.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">27,28</context>
+          <context context-type="linenumber">28,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.info.ask" datatype="html">
         <source>Vraagt de aanvrager om alle gegevens zichtbaar te laten? Neem dat niet zomaar aan: vraag welke gegevens echt nodig zijn en waarom. Volgens de Gegevensbeschermingsautoriteit volstaan voor een identificatie meestal je naam, voornaam en kaartnummer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">28,29</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="redact.info.law.generic" datatype="html">
+        <source>Een organisatie mag alleen de gegevens verwerken die ze echt nodig heeft (AVG). Vraag je af of een kopie echt nodig is: vaak volstaat het om het document te tonen.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
+          <context context-type="linenumber">31,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="redact.info.ask.generic" datatype="html">
+        <source>Vraagt de aanvrager om alle gegevens zichtbaar te laten? Neem dat niet zomaar aan: vraag welke gegevens echt nodig zijn en waarom.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
+          <context context-type="linenumber">32,34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.info.needed" datatype="html">
         <source>Maak geen gegevens zwart die echt nodig zijn, anders kan je kopie geweigerd worden.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">29,31</context>
+          <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.info.fields" datatype="html">
         <source>Op deze kant staan:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">31,32</context>
+          <context context-type="linenumber">36,37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.info.sources" datatype="html">
         <source>Meer info: <x id="START_LINK" ctype="x-a" equiv-text="&lt;a class=&quot;link&quot; [href]=&quot;dpaUrl&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;"/>Gegevensbeschermingsautoriteit<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> en <x id="START_LINK_1" equiv-text="&lt;a class=&quot;link&quot; [href]=&quot;primabookUrl&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;"/>Primabook (POD Maatschappelijke Integratie)<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">38,39</context>
+          <context context-type="linenumber">44,46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.hint" datatype="html">
         <source>Sleep over de kaart om een zone zwart te maken. Controleer altijd of de zwarte zones de juiste gegevens bedekken.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">41,43</context>
+          <context context-type="linenumber">48,50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.presets" datatype="html">
         <source>Belgische eID:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">45,46</context>
+          <context context-type="linenumber">52,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.undo" datatype="html">
         <source>Ongedaan maken</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.clear" datatype="html">
         <source>Alles wissen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.confirm" datatype="html">
         <source>Bevestigen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/redact-editor/redact-editor.component.html</context>
-          <context context-type="linenumber">72,75</context>
+          <context context-type="linenumber">79,82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="source.scan.title" datatype="html">
@@ -652,7 +666,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.step.layout" datatype="html">
-        <source>Type kaart</source>
+        <source>Type document</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
           <context context-type="linenumber">45</context>
@@ -666,7 +680,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.step.scan" datatype="html">
-        <source>Kopie identiteitskaart</source>
+        <source>Kopie document</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
           <context context-type="linenumber">49</context>
@@ -683,50 +697,50 @@
         <source>Zwarte zones aanpassen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">121</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.downloadJpeg" datatype="html">
         <source>Download als JPEG afbeelding </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">132,134</context>
+          <context context-type="linenumber">133,135</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">174,177</context>
+          <context context-type="linenumber">175,178</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.downloadPdf" datatype="html">
         <source>Download als PDF</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">135,136</context>
+          <context context-type="linenumber">136,137</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">177,180</context>
+          <context context-type="linenumber">178,181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.previous" datatype="html">
         <source>Vorige</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">162,164</context>
+          <context context-type="linenumber">163,165</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.next" datatype="html">
         <source>Volgende</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">167,168</context>
+          <context context-type="linenumber">168,169</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.downloadBoth" datatype="html">
         <source>Download beide scans </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">170,173</context>
+          <context context-type="linenumber">171,174</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.front.title" datatype="html">
