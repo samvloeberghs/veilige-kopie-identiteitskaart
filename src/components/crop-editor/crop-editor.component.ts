@@ -11,11 +11,11 @@ interface Drag {
 }
 
 /** The frame never gets smaller than this part of the photo width: below that the copy would be unreadable. */
-const MIN_WIDTH_FRACTION = 0.15;
+const MIN_SIZE_FRACTION = 0.15;
 
 /**
  * Lets the user frame the card on a photo that was not taken in the app (a chosen file or the phone's own camera):
- * drag the frame to move it, drag a corner to resize it (always card-shaped), rotate the photo.
+ * drag the frame to move it, drag a corner to resize it (card-shaped, unless `freeAspect`), rotate the photo.
  */
 @Component({
     selector: 'vki-crop-editor',
@@ -31,6 +31,8 @@ export class CropEditorComponent {
     readonly imageHeight = input.required<number>();
     readonly imageAlt = input('');
     readonly cancelLabel = input('');
+    /** Any other document: the frame takes any shape instead of the card's. */
+    readonly freeAspect = input(false);
     readonly crop = model.required<CropRect>();
 
     readonly confirmed = output<void>();
@@ -64,7 +66,7 @@ export class CropEditorComponent {
         const height = this.imageHeight();
         this.crop.set(drag.mode === 'move'
             ? moveCropRect(drag.origin, point.x - drag.start.x, point.y - drag.start.y, width, height)
-            : resizeCropRect(drag.origin, drag.mode, point, width, height, width * MIN_WIDTH_FRACTION));
+            : resizeCropRect(drag.origin, drag.mode, point, width, height, width * MIN_SIZE_FRACTION, this.freeAspect()));
     }
 
     pointerUp(event: PointerEvent): void {

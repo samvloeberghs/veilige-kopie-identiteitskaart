@@ -9,6 +9,17 @@ import { RedactionPreset } from './redaction';
  * resize or remove, and the preset button toggles it off again. To drop presets, return empty lists.
  */
 export type EidLayoutId = 'euNew' | 'new' | 'old';
+/** Any other document, with one side or with a front and back: no presets, the user blacks out whatever they want. */
+export type OtherDocumentId = 'otherOneSide' | 'otherTwoSides';
+export type DocumentTypeId = EidLayoutId | OtherDocumentId;
+
+export interface OtherDocument {
+    id: OtherDocumentId;
+    label: string;
+    description: string;
+    /** Number of sides the user adds. */
+    sides: 1 | 2;
+}
 export type CardSide = 'front' | 'back';
 
 export interface EidLayout {
@@ -135,6 +146,25 @@ export const EID_LAYOUTS: readonly EidLayout[] = [
     },
 ];
 
-export function findEidLayout(id: EidLayoutId | undefined): EidLayout | undefined {
+export const OTHER_DOCUMENTS: readonly OtherDocument[] = [
+    {
+        id: 'otherTwoSides',
+        label: $localize`:@@document.otherTwoSides:Ander document met voor- en achterkant`,
+        description: $localize`:@@document.otherTwoSides.description:Bijvoorbeeld een rijbewijs of verblijfskaart. Je voegt twee afbeeldingen toe en maakt zelf zwart wat je wil.`,
+        sides: 2,
+    },
+    {
+        id: 'otherOneSide',
+        label: $localize`:@@document.otherOneSide:Ander document met één kant`,
+        description: $localize`:@@document.otherOneSide.description:Bijvoorbeeld een paspoortpagina of een attest. Je voegt één afbeelding toe en maakt zelf zwart wat je wil.`,
+        sides: 1,
+    },
+];
+
+export function findOtherDocument(id: DocumentTypeId | undefined): OtherDocument | undefined {
+    return OTHER_DOCUMENTS.find((document) => document.id === id);
+}
+
+export function findEidLayout(id: DocumentTypeId | undefined): EidLayout | undefined {
     return EID_LAYOUTS.find((layout) => layout.id === id);
 }

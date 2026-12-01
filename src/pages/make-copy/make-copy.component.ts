@@ -14,12 +14,13 @@ import {
     computeCardCrop,
     computePhotoCardCrop,
     CropRect,
+    fullImageCrop,
     cropRectToCardCrop,
     hasSameOrientation,
     initialCropRect,
 } from '../../services/card-crop';
 import { dataUrlToBytes } from '../../services/data-url';
-import { EidLayout, EidLayoutId, findEidLayout } from '../../services/eid-presets';
+import { DocumentTypeId, EidLayout, findEidLayout, findOtherDocument, OtherDocument } from '../../services/eid-presets';
 import { buildCopyPdf } from '../../services/pdf/copy-pdf';
 import { Redaction } from '../../services/redaction';
 import { takeStillPhoto } from '../../services/still-capture';
@@ -54,7 +55,9 @@ interface SideState {
     photoUrl?: string;
 }
 
-const SIDE_LABELS: Record<Side, Record<'title' | 'question' | 'capture' | 'photoAlt' | 'cancel' | 'download' | 'side', string>> = {
+type SideLabels = Record<'title' | 'question' | 'capture' | 'photoAlt' | 'cancel' | 'download' | 'side', string>;
+
+const SIDE_LABELS: Record<Side, SideLabels> = {
     front: {
         title: $localize`:@@makeCopy.front.title:Voorkant document`,
         question: $localize`:@@makeCopy.front.question:Hoe wil je de voorkant toevoegen?`,
@@ -75,8 +78,19 @@ const SIDE_LABELS: Record<Side, Record<'title' | 'question' | 'capture' | 'photo
     },
 };
 
+/** Another document with one side is captured once, without front and back. */
+const DOCUMENT_LABELS: SideLabels = {
+    title: $localize`:@@makeCopy.document.title:Document`,
+    question: $localize`:@@makeCopy.document.question:Hoe wil je het document toevoegen?`,
+    capture: $localize`:@@makeCopy.document.capture:Neem scan document`,
+    photoAlt: $localize`:@@makeCopy.document.photoAlt:Foto document`,
+    cancel: $localize`:@@makeCopy.document.cancel:Scan document annuleren`,
+    download: $localize`:@@makeCopy.document.download:Scan document downloaden`,
+    side: $localize`:@@makeCopy.side.document:Document`,
+};
+
 const BOTH_SIDES = $localize`:@@makeCopy.side.both:Voorkant en achterkant`;
-const PDF_TITLE = $localize`:@@pdf.title:Veilige kopie identiteitskaart`;
+const PDF_TITLE = $localize`:@@pdf.title:Veilige kopie`;
 const SCAN_STEP_INDEX = 2;
 /** Preview of the clean crop in the editor; never downloaded, so a lower quality keeps it light. */
 const EDITOR_PREVIEW_QUALITY = 0.85;
@@ -138,10 +152,8 @@ export default class MakeCopyComponent implements OnDestroy {
 
     reason = '';
 
-    readonly sides: readonly Side[] = ['front', 'back'];
     readonly scanStepIndex = SCAN_STEP_INDEX;
-    readonly sideLabels = SIDE_LABELS;
-    layoutId?: EidLayoutId;
+    layoutId?: DocumentTypeId;
 
     state: Record<Side, SideState> = {
         front: emptySide(),
@@ -158,7 +170,25 @@ export default class MakeCopyComponent implements OnDestroy {
         return findEidLayout(this.layoutId);
     }
 
+    get otherDocument(): OtherDocument | undefined {
+        return findOtherDocument(this.layoutId);
+    }
+
+    /** Not a Belgian eID: free framing, no presets, scaled to the page in the PDF. */
+    get isOtherDocument(): boolean {
+        return !!this.otherDocument;
+    }
+
+    /** An ID card has a front and a back; a one-sided document is captured once (stored as `front`). */
+    get sides(): readonly Side[] {
+        return this.otherDocument?.sides === 1 ? ['front'] : ['front', 'back'];
+    }
+
     get isComboReady(): boolean {
+        if (this.sides.length < 2) {
+            return false;
+        }
+
         return this.sides.every((side) => this.state[side].photoUrl && !this.state[side].editing);
     }
 
@@ -168,8 +198,25 @@ export default class MakeCopyComponent implements OnDestroy {
         afterNextRender(() => this.#applyRequestedStep());
     }
 
+    /**
+     * Switching between an ID card and another document, or between one and two sides, changes the frame
+     * and the sides: start the capture over. Switching between eID layouts keeps it.
+     */
+    setLayout(layoutId: DocumentTypeId | undefined): void {
+        const kind = () => this.otherDocument?.id ?? 'eid';
+        const previousKind = kind();
+        this.layoutId = layoutId;
+        if (previousKind !== kind()) {
+            (['front', 'back'] as const).forEach((side) => this.handleScan(side, 'cancel'));
+        }
+    }
+
+    labelsFor(side: Side): SideLabels {
+        return this.sides.length === 1 ? DOCUMENT_LABELS : SIDE_LABELS[side];
+    }
+
     ngOnDestroy(): void {
-        this.sides.forEach((side) => {
+        (['front', 'back'] as const).forEach((side) => {
             this.#stopStream(side);
             this.#releaseSource(side);
         });
@@ -194,7 +241,7 @@ export default class MakeCopyComponent implements OnDestroy {
 
         if (command === 'pdf') {
             const fileName = `${ side }_${ (new Date()).toISOString() }.pdf`;
-            void this.#saveFile(this.#pdfFile([this.#part(side)], this.#describeCopy(SIDE_LABELS[side].side), fileName));
+            void this.#saveFile(this.#pdfFile([this.#part(side)], this.#describeCopy(this.labelsFor(side).side), fileName));
         }
     }
 
@@ -208,6 +255,13 @@ export default class MakeCopyComponent implements OnDestroy {
         const video = this.#document.getElementById(`video-${ side }`) as HTMLVideoElement;
         // Taking a full resolution still can take a moment: show the spinner, hide the shutter button.
         sideState.showScanPreviewLoading = true;
+        if (this.isOtherDocument) {
+            // Any shape of document: keep the whole shot and let the user frame it freely.
+            const shot = await this.#captureFull(stream, video);
+            this.#stopStream(side);
+            this.state[side] = { ...emptySide(), ...this.#framing(shot) };
+            return;
+        }
         const raw = await this.#captureRaw(stream, video);
         this.#stopStream(side);
         sideState.showScanPreview = false;
@@ -343,7 +397,7 @@ export default class MakeCopyComponent implements OnDestroy {
         return {
             source,
             sourcePreviewUrl: preview.toDataURL('image/jpeg', EDITOR_PREVIEW_QUALITY),
-            crop: initialCropRect(source.width, source.height),
+            crop: initialCropRect(source.width, source.height, undefined, this.isOtherDocument),
         };
     }
 
@@ -383,7 +437,7 @@ export default class MakeCopyComponent implements OnDestroy {
     }
 
     #renderSide(side: Side): void {
-        const description = this.#describeCopy(SIDE_LABELS[side].side);
+        const description = this.#describeCopy(this.labelsFor(side).side);
         const canvas = this.#imageHandlingService.renderCopy([this.#part(side)], this.reason, description);
         this.state[side].photoUrl = this.#imageHandlingService.toJpegWithExif(canvas, description);
     }
@@ -400,6 +454,7 @@ export default class MakeCopyComponent implements OnDestroy {
             title: PDF_TITLE,
             creator: SITE_ORIGIN,
             creationDate: new Date(),
+            fitToPage: this.isOtherDocument,
         });
         return new File([bytes], fileName, { type: 'application/pdf' });
     }
@@ -417,6 +472,15 @@ export default class MakeCopyComponent implements OnDestroy {
             // Frees the full resolution photo straight away; only the crop is kept.
             photo?.close();
         }
+    }
+
+    /** The whole camera frame, as a full resolution still when possible. */
+    async #captureFull(stream: MediaStream, video: HTMLVideoElement): Promise<ImageBitmap | HTMLCanvasElement> {
+        const photo = await takeStillPhoto(this.#window, stream.getVideoTracks()[0]);
+        if (photo) {
+            return photo;
+        }
+        return this.#imageHandlingService.captureCrop(video, fullImageCrop(video.videoWidth, video.videoHeight));
     }
 
     #stopStream(side: Side): void {

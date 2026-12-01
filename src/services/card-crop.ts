@@ -103,8 +103,16 @@ export interface CropRect {
 
 export type CropCorner = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
 
-/** Default frame: centered, 80% of the largest card-shaped area, so the user sees where it ends. */
-export function initialCropRect(imageWidth: number, imageHeight: number, fraction = 0.8): CropRect {
+/**
+ * Default frame: centered, 80% of the largest card-shaped area, so the user sees where it ends.
+ * With `freeAspect` (any other document) the frame follows the photo's own shape instead.
+ */
+export function initialCropRect(imageWidth: number, imageHeight: number, fraction = 0.8, freeAspect = false): CropRect {
+    if (freeAspect) {
+        const width = imageWidth * fraction;
+        const height = imageHeight * fraction;
+        return { x: (imageWidth - width) / 2, y: (imageHeight - height) / 2, width, height };
+    }
     let width = imageWidth;
     if (width / CARD_ASPECT > imageHeight) {
         width = imageHeight * CARD_ASPECT;
@@ -124,8 +132,8 @@ export function moveCropRect(rect: CropRect, dx: number, dy: number, imageWidth:
 }
 
 /**
- * Drags one corner to `point` while the opposite corner stays put. Keeps CARD_ASPECT, stays on the photo
- * and never gets narrower than `minWidth`.
+ * Drags one corner to `point` while the opposite corner stays put. Keeps CARD_ASPECT (unless `freeAspect`),
+ * stays on the photo and never gets narrower (or, free, lower) than `minSize`.
  */
 export function resizeCropRect(
     rect: CropRect,
@@ -133,12 +141,27 @@ export function resizeCropRect(
     point: { x: number; y: number },
     imageWidth: number,
     imageHeight: number,
-    minWidth: number,
+    minSize: number,
+    freeAspect = false,
 ): CropRect {
     const right = corner === 'topRight' || corner === 'bottomRight';
     const bottom = corner === 'bottomLeft' || corner === 'bottomRight';
     const anchorX = right ? rect.x : rect.x + rect.width;
     const anchorY = bottom ? rect.y : rect.y + rect.height;
+    const minWidth = minSize;
+
+    if (freeAspect) {
+        const maxWidth = right ? imageWidth - anchorX : anchorX;
+        const maxHeight = bottom ? imageHeight - anchorY : anchorY;
+        const freeWidth = Math.min(Math.max(Math.abs(point.x - anchorX), Math.min(minSize, maxWidth)), maxWidth);
+        const freeHeight = Math.min(Math.max(Math.abs(point.y - anchorY), Math.min(minSize, maxHeight)), maxHeight);
+        return {
+            x: right ? anchorX : anchorX - freeWidth,
+            y: bottom ? anchorY : anchorY - freeHeight,
+            width: freeWidth,
+            height: freeHeight,
+        };
+    }
 
     // Follow whichever direction the pointer pulls furthest, expressed as a width.
     const wanted = Math.max(Math.abs(point.x - anchorX), Math.abs(point.y - anchorY) * CARD_ASPECT);
@@ -157,7 +180,20 @@ export function resizeCropRect(
     };
 }
 
-export function cropRectToCardCrop(rect: CropRect, maxOutputWidth = MAX_OUTPUT_WIDTH): CardCrop {
-    const outWidth = Math.round(Math.min(rect.width, maxOutputWidth));
-    return { sx: rect.x, sy: rect.y, sw: rect.width, sh: rect.height, outWidth, outHeight: Math.round(outWidth / CARD_ASPECT) };
+/** The longest edge is capped at `maxOutputEdge`; the output keeps the shape of the frame. */
+export function cropRectToCardCrop(rect: CropRect, maxOutputEdge = MAX_OUTPUT_WIDTH): CardCrop {
+    const scale = Math.min(1, maxOutputEdge / Math.max(rect.width, rect.height));
+    return {
+        sx: rect.x,
+        sy: rect.y,
+        sw: rect.width,
+        sh: rect.height,
+        outWidth: Math.round(rect.width * scale),
+        outHeight: Math.round(rect.height * scale),
+    };
+}
+
+/** The whole image, at most `maxOutputEdge` on its longest edge: a camera shot of another document, framed afterwards. */
+export function fullImageCrop(width: number, height: number, maxOutputEdge = MAX_OUTPUT_WIDTH * 2): CardCrop {
+    return cropRectToCardCrop({ x: 0, y: 0, width, height }, maxOutputEdge);
 }

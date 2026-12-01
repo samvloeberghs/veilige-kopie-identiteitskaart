@@ -42,15 +42,15 @@
       </p>
     </div>
   </mat-step>
-  <mat-step label="Type kaart" i18n-label="@@makeCopy.step.layout" [completed]="!!layoutId" state="layout">
-    <h3 class="make-copy__sub-title" id="layout-title" i18n="@@makeCopy.layout.title">Welk model is je identiteitskaart?</h3>
-    <vki-layout-picker [(selected)]="layoutId" />
+  <mat-step label="Type document" i18n-label="@@makeCopy.step.layout" [completed]="!!layoutId" state="layout">
+    <h3 class="make-copy__sub-title" id="layout-title" i18n="@@makeCopy.layout.title">Welk model is je document?</h3>
+    <vki-layout-picker [selected]="layoutId" (selectedChange)="setLayout($event)" />
   </mat-step>
-  <mat-step label="Kopie identiteitskaart" i18n-label="@@makeCopy.step.scan" state="scan">
+  <mat-step label="Kopie document" i18n-label="@@makeCopy.step.scan" state="scan">
     <div class="scan-body">
       @for (side of sides; track side) {
         @let sideState = state[side];
-        @let labels = sideLabels[side];
+        @let labels = labelsFor(side);
         <div class="scan-body__part">
           <h3 class="make-copy__sub-title">{{ labels.title }}</h3>
 
@@ -65,7 +65,7 @@
             @if (sideState.showScanPreview) {
               <div class="video-container">
                 <video id="video-{{ side }}" class="video-container__video" autoplay webkit-playsinline playsinline></video>
-                <span class="video-container__hint" aria-hidden="true" i18n="@@makeCopy.frameHint">Plaats de kaart binnen het kader</span>
+                <span class="video-container__hint" aria-hidden="true" i18n="@@makeCopy.frameHint">Plaats het document binnen het kader</span>
                 @if (sideState.showScanPreviewLoading) {
                   <mat-progress-spinner
                     color="primary"
@@ -91,6 +91,7 @@
                 [imageHeight]="sideState.source.height"
                 [imageAlt]="labels.photoAlt"
                 [cancelLabel]="labels.cancel"
+                [freeAspect]="isOtherDocument"
                 [crop]="sideState.crop"
                 (cropChange)="setCrop(side, $event)"
                 (rotated)="rotateSource(side)"
@@ -104,13 +105,14 @@
                 [cancelLabel]="labels.cancel"
                 [presets]="layout?.presets?.[side] ?? []"
                 [fields]="layout?.fields?.[side] ?? []"
+                [idCard]="!isOtherDocument"
                 [redactions]="sideState.redactions"
                 (redactionsChange)="setRedactions(side, $event)"
                 (confirmed)="confirmRedactions(side)"
                 (cancelled)="handleScan(side, 'cancel')" />
             }
             @if (sideState.raw && !sideState.editing && sideState.photoUrl) {
-              <div class="photo-container">
+              <div class="photo-container" [class.photo-container--free]="isOtherDocument">
                 <img [src]="sideState.photoUrl" [alt]="labels.photoAlt" class="photo-container__photo">
                 <button type="button" mat-mini-fab color="warn" [attr.aria-label]="labels.cancel"
                   (click)="handleScan(side, 'cancel')"

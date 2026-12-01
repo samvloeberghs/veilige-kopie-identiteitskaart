@@ -91,4 +91,46 @@ describe('buildCopyPdf', () => {
         expect(textLines.length).toBeGreaterThanOrEqual(3);
         expect(pdf).toContain(`${ latin1(fakeJpeg(2)) }\nendstream`);
     });
+
+    it('scales another document to fit the page', () => {
+        const content = {
+            description: '(01/12/2026 - Document) - Reden kopie: Aanvraag huurwaarborg',
+            credit: 'Kopie genomen via veilige-kopie-identiteitskaart.be',
+            title: 'Veilige kopie',
+            creator: 'https://veilige-kopie-identiteitskaart.be',
+            creationDate: new Date(),
+            fitToPage: true,
+        };
+        const mm = 72 / 25.4;
+
+        // Landscape: limited by the 170 mm width.
+        const landscape = latin1(buildCopyPdf({ ...content, cards: [{ bytes: fakeJpeg(1), width: 3000, height: 1500 }] }));
+        expect(landscape).toContain(`q ${ (170 * mm).toFixed(2) } 0 0 ${ (85 * mm).toFixed(2) } `);
+
+        // Portrait A4 scan: limited by the height left above the description (297 - 25 - 45 mm).
+        const portrait = latin1(buildCopyPdf({ ...content, cards: [{ bytes: fakeJpeg(1), width: 2100, height: 2970 }] }));
+        const [, width, height] = portrait.match(/q ([\d.]+) 0 0 ([\d.]+) [\d.]+ [\d.]+ cm \/Im1 Do Q/) ?? [];
+        expect(Number(height)).toBeCloseTo(227 * mm, 1);
+        expect(Number(width)).toBeCloseTo(227 * mm * 2100 / 2970, 1);
+    });
+
+    it('fits a front and back of another document on one page together', () => {
+        const mm = 72 / 25.4;
+        const pdf = latin1(buildCopyPdf({
+            cards: [{ bytes: fakeJpeg(1), width: 2100, height: 2970 }, { bytes: fakeJpeg(2), width: 2100, height: 2970 }],
+            description: '(01/12/2026 - Voorkant en achterkant) - Reden kopie: Aanvraag huurwaarborg',
+            credit: 'Kopie genomen via veilige-kopie-identiteitskaart.be',
+            title: 'Veilige kopie',
+            creator: 'https://veilige-kopie-identiteitskaart.be',
+            creationDate: new Date(),
+            fitToPage: true,
+        }));
+
+        const heights = [...pdf.matchAll(/q [\d.]+ 0 0 ([\d.]+) [\d.]+ ([\d.]+) cm \/Im\d Do Q/g)].map((match) => Number(match[1]));
+        expect(heights).toHaveLength(2);
+        // (227 mm - 10 mm gap) / 2 each.
+        heights.forEach((height) => expect(height).toBeCloseTo(108.5 * mm, 1));
+        const lowestImageY = Math.min(...[...pdf.matchAll(/q [\d.]+ 0 0 [\d.]+ [\d.]+ ([\d.]+) cm \/Im\d Do Q/g)].map((match) => Number(match[1])));
+        expect(lowestImageY).toBeGreaterThan(40 * mm);
+    });
 });
