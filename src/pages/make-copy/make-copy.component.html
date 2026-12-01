@@ -43,14 +43,14 @@
     </div>
   </mat-step>
   <mat-step label="Type kaart" i18n-label="@@makeCopy.step.layout" [completed]="!!layoutId" state="layout">
-    <h3 class="make-copy__sub-title" id="layout-title" i18n="@@makeCopy.layout.title">Welk model is je identiteitskaart?</h3>
-    <vki-layout-picker [(selected)]="layoutId" />
+    <h3 class="make-copy__sub-title" id="layout-title" i18n="@@makeCopy.layout.title">Welk model is je document?</h3>
+    <vki-layout-picker [selected]="layoutId" (selectedChange)="setLayout($event)" />
   </mat-step>
   <mat-step label="Kopie identiteitskaart" i18n-label="@@makeCopy.step.scan" state="scan">
     <div class="scan-body">
       @for (side of sides; track side) {
         @let sideState = state[side];
-        @let labels = sideLabels[side];
+        @let labels = labelsFor(side);
         <div class="scan-body__part">
           <h3 class="make-copy__sub-title">{{ labels.title }}</h3>
 
@@ -91,6 +91,7 @@
                 [imageHeight]="sideState.source.height"
                 [imageAlt]="labels.photoAlt"
                 [cancelLabel]="labels.cancel"
+                [freeAspect]="isOtherDocument"
                 [crop]="sideState.crop"
                 (cropChange)="setCrop(side, $event)"
                 (rotated)="rotateSource(side)"
@@ -110,7 +111,7 @@
                 (cancelled)="handleScan(side, 'cancel')" />
             }
             @if (sideState.raw && !sideState.editing && sideState.photoUrl) {
-              <div class="photo-container">
+              <div class="photo-container" [class.photo-container--free]="isOtherDocument">
                 <img [src]="sideState.photoUrl" [alt]="labels.photoAlt" class="photo-container__photo">
                 <button type="button" mat-mini-fab color="warn" [attr.aria-label]="labels.cancel"
                   (click)="handleScan(side, 'cancel')"

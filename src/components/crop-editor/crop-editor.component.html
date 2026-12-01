@@ -17,7 +17,11 @@
 </div>
 
 <div class="controls">
-  <p class="controls__hint" i18n="@@crop.hint">Sleep het kader over je kaart. Versleep een hoek om het groter of kleiner te maken.</p>
+  @if (freeAspect()) {
+    <p class="controls__hint" i18n="@@crop.hint.free">Sleep het kader over je document. Versleep een hoek om het kader in elke richting groter of kleiner te maken.</p>
+  } @else {
+    <p class="controls__hint" i18n="@@crop.hint">Sleep het kader over je kaart. Versleep een hoek om het groter of kleiner te maken.</p>
+  }
   <div class="controls__actions">
     <button type="button" mat-icon-button [attr.aria-label]="cancelLabel()" (click)="cancelled.emit()">
       <mat-icon>close</mat-icon>

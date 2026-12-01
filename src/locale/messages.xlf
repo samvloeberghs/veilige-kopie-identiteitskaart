@@ -175,46 +175,53 @@
           <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="crop.hint.free" datatype="html">
+        <source>Sleep het kader over je document. Versleep een hoek om het kader in elke richting groter of kleiner te maken.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/components/crop-editor/crop-editor.component.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="crop.hint" datatype="html">
         <source>Sleep het kader over je kaart. Versleep een hoek om het groter of kleiner te maken.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/crop-editor/crop-editor.component.html</context>
-          <context context-type="linenumber">20,21</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="crop.rotate" datatype="html">
         <source>Foto draaien</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/crop-editor/crop-editor.component.html</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="crop.confirm" datatype="html">
         <source>Bijsnijden</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/crop-editor/crop-editor.component.html</context>
-          <context context-type="linenumber">29,32</context>
+          <context context-type="linenumber">33,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="layout.source" datatype="html">
         <source>Voorbeeldafbeeldingen van het <x id="START_LINK" ctype="x-a" equiv-text="&lt;a class=&quot;link&quot; [href]=&quot;ibzUrl&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;"/>Rijksregister (IBZ)<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, waar je ook meer uitleg vindt over de verschillende modellen.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/layout-picker/layout-picker.component.html</context>
-          <context context-type="linenumber">18,19</context>
+          <context context-type="linenumber">30,31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="layout.frontAlt" datatype="html">
         <source>Voorbeeld voorkant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/layout-picker/layout-picker.component.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="layout.backAlt" datatype="html">
         <source>Voorbeeld achterkant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/components/layout-picker/layout-picker.component.ts</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.remove" datatype="html">
@@ -652,7 +659,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.layout.title" datatype="html">
-        <source>Welk model is je identiteitskaart?</source>
+        <source>Welk model is je document?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
           <context context-type="linenumber">46,47</context>
@@ -676,457 +683,520 @@
         <source>Zwarte zones aanpassen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">120</context>
+          <context context-type="linenumber">121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.downloadJpeg" datatype="html">
         <source>Download als JPEG afbeelding </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">131,133</context>
+          <context context-type="linenumber">132,134</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">173,176</context>
+          <context context-type="linenumber">174,177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.downloadPdf" datatype="html">
         <source>Download als PDF</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">134,135</context>
+          <context context-type="linenumber">135,136</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">176,179</context>
+          <context context-type="linenumber">177,180</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.previous" datatype="html">
         <source>Vorige</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">161,163</context>
+          <context context-type="linenumber">162,164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.next" datatype="html">
         <source>Volgende</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">166,167</context>
+          <context context-type="linenumber">167,168</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.downloadBoth" datatype="html">
         <source>Download beide scans </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
-          <context context-type="linenumber">169,172</context>
+          <context context-type="linenumber">170,173</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.front.title" datatype="html">
         <source>Voorkant document</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.front.question" datatype="html">
         <source>Hoe wil je de voorkant toevoegen?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.front.capture" datatype="html">
         <source>Neem scan voorkant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.front.photoAlt" datatype="html">
         <source>Foto voorkant identiteitskaart</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.front.cancel" datatype="html">
         <source>Scan voorkant annuleren</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.front.download" datatype="html">
         <source>Scan voorkant downloaden</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.side.front" datatype="html">
         <source>Voorkant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.back.title" datatype="html">
         <source>Achterkant document</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.back.question" datatype="html">
         <source>Hoe wil je de achterkant toevoegen?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">69</context>
+          <context context-type="linenumber">72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.back.capture" datatype="html">
         <source>Neem scan achterkant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.back.photoAlt" datatype="html">
         <source>Foto achterkant identiteitskaart</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.back.cancel" datatype="html">
         <source>Scan achterkant annuleren</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.back.download" datatype="html">
         <source>Scan achterkant downloaden</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">73</context>
+          <context context-type="linenumber">76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.side.back" datatype="html">
         <source>Achterkant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">74</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.title" datatype="html">
+        <source>Document</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.question" datatype="html">
+        <source>Hoe wil je het document toevoegen?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.capture" datatype="html">
+        <source>Neem scan document</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.photoAlt" datatype="html">
+        <source>Foto document</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.cancel" datatype="html">
+        <source>Scan document annuleren</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.download" datatype="html">
+        <source>Scan document downloaden</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="makeCopy.side.document" datatype="html">
+        <source>Document</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
+          <context context-type="linenumber">89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.side.both" datatype="html">
         <source>Voorkant en achterkant</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="linenumber">92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdf.title" datatype="html">
-        <source>Veilige kopie identiteitskaart</source>
+        <source>Veilige kopie</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.fileUnreadable" datatype="html">
         <source>Deze afbeelding kan niet geopend worden. Kies een JPEG- of PNG-afbeelding.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">229</context>
+          <context context-type="linenumber">274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.close" datatype="html">
         <source>Sluit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">229</context>
+          <context context-type="linenumber">274</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">319</context>
+          <context context-type="linenumber">364</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">452</context>
+          <context context-type="linenumber">507</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.copyDescription" datatype="html">
         <source>(<x id="date" equiv-text="date"/> - <x id="side" equiv-text="sideText"/>) - Reden kopie: <x id="reason" equiv-text="this.reason"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">310</context>
+          <context context-type="linenumber">355</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.reasonMissing" datatype="html">
         <source>Reden ontbreekt</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">319</context>
+          <context context-type="linenumber">364</context>
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.cameraUnavailable" datatype="html">
         <source>Camera niet beschikbaar of geen toestemming gegeven</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.ts</context>
-          <context context-type="linenumber">452</context>
+          <context context-type="linenumber">507</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.info.dpaUrl" datatype="html">
         <source>https://www.gegevensbeschermingsautoriteit.be/burger/thema-s/elektronische-identiteitskaart-eid/praktische-toepassingen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.photo" datatype="html">
         <source>Foto</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.ghostPhoto" datatype="html">
         <source>Kleine foto</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.nationalNumber" datatype="html">
         <source>Rijksregisternummer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.cardNumber" datatype="html">
         <source>Kaartnummer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.signature" datatype="html">
         <source>Handtekening</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.birthDate" datatype="html">
         <source>Geboortedatum</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.birthPlaceDate" datatype="html">
         <source>Geboorteplaats en -datum</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.barcode" datatype="html">
         <source>Barcode</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.issue" datatype="html">
         <source>Datum en plaats van afgifte</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="redact.preset.mrz" datatype="html">
         <source>Machineleesbare zone</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.name" datatype="html">
         <source>Naam</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.givenNames" datatype="html">
         <source>Voornamen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.birthPlaceDate" datatype="html">
         <source>Geboorteplaats en -datum</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.birthDate" datatype="html">
         <source>Geboortedatum</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.sex" datatype="html">
         <source>Geslacht</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.nationality" datatype="html">
         <source>Nationaliteit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">51</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.nationalNumber" datatype="html">
         <source>Rijksregisternummer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.cardNumber" datatype="html">
         <source>Kaartnummer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.validity" datatype="html">
         <source>Geldig van - tot</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.expiry" datatype="html">
         <source>Vervalt op</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.signature" datatype="html">
         <source>Handtekening van de houder</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.photoBirthDate" datatype="html">
         <source>Foto &amp; geboortedatum</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.photo" datatype="html">
         <source>Foto</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.barcode" datatype="html">
         <source>Barcode</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.issue" datatype="html">
         <source>Datum en plaats van afgifte</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.issuePlaceAuthority" datatype="html">
         <source>Plaats van afgifte en handtekening van de overheid</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.mrzDocument" datatype="html">
         <source>Kaarttype, land van uitgifte, kaartnummer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.mrzPerson" datatype="html">
         <source>Geboortedatum, geslacht, vervalt op, nationaliteit en rijksregisternummer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.field.mrzName" datatype="html">
         <source>Naam, voornamen</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.layout.euNew" datatype="html">
         <source>Nieuwe lay-out EU</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">95</context>
+          <context context-type="linenumber">98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.layout.euNew.description" datatype="html">
         <source>Europese vlag met &quot;BE&quot; rechtsboven op de voorkant, foto links.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">96</context>
+          <context context-type="linenumber">99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.layout.new" datatype="html">
         <source>Nieuwe lay-out</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.layout.new.description" datatype="html">
         <source>Uitgereikt sinds 14 januari 2020: foto links, chip op de achterkant, geen Europese vlag.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.layout.old" datatype="html">
         <source>Oude lay-out</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">111</context>
+          <context context-type="linenumber">114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="eid.layout.old.description" datatype="html">
         <source>Uitgereikt vóór 14 januari 2020: foto rechts, chip op de voorkant.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/services/eid-presets.ts</context>
-          <context context-type="linenumber">112</context>
+          <context context-type="linenumber">115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="document.other" datatype="html">
+        <source>Ander document</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/services/eid-presets.ts</context>
+          <context context-type="linenumber">143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="document.other.description" datatype="html">
+        <source>Bijvoorbeeld een paspoort of verblijfskaart. Zonder voorinstellingen: je maakt zelf zwart wat je wil.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/services/eid-presets.ts</context>
+          <context context-type="linenumber">144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="banner.credit" datatype="html">

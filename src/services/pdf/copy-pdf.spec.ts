@@ -91,4 +91,26 @@ describe('buildCopyPdf', () => {
         expect(textLines.length).toBeGreaterThanOrEqual(3);
         expect(pdf).toContain(`${ latin1(fakeJpeg(2)) }\nendstream`);
     });
+
+    it('scales another document to fit the page', () => {
+        const content = {
+            description: '(01/12/2026 - Document) - Reden kopie: Aanvraag huurwaarborg',
+            credit: 'Kopie genomen via veilige-kopie-identiteitskaart.be',
+            title: 'Veilige kopie',
+            creator: 'https://veilige-kopie-identiteitskaart.be',
+            creationDate: new Date(),
+            fitToPage: true,
+        };
+        const mm = 72 / 25.4;
+
+        // Landscape: limited by the 170 mm width.
+        const landscape = latin1(buildCopyPdf({ ...content, cards: [{ bytes: fakeJpeg(1), width: 3000, height: 1500 }] }));
+        expect(landscape).toContain(`q ${ (170 * mm).toFixed(2) } 0 0 ${ (85 * mm).toFixed(2) } `);
+
+        // Portrait A4 scan: limited by the height left above the description (297 - 25 - 45 mm).
+        const portrait = latin1(buildCopyPdf({ ...content, cards: [{ bytes: fakeJpeg(1), width: 2100, height: 2970 }] }));
+        const [, width, height] = portrait.match(/q ([\d.]+) 0 0 ([\d.]+) [\d.]+ [\d.]+ cm \/Im1 Do Q/) ?? [];
+        expect(Number(height)).toBeCloseTo(227 * mm, 1);
+        expect(Number(width)).toBeCloseTo(227 * mm * 2100 / 2970, 1);
+    });
 });

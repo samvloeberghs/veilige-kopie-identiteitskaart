@@ -823,8 +823,8 @@
         <target state="translated">Download as PDF</target>
       </trans-unit>
       <trans-unit id="pdf.title" datatype="html">
-        <source>Veilige kopie identiteitskaart</source>
-        <target state="translated">Secure copy of ID card</target>
+        <source>Veilige kopie</source>
+        <target state="translated">Secure copy</target>
       </trans-unit>
       <trans-unit id="redact.info.title" datatype="html">
         <source>Welke gegevens maak je best zwart?</source>
@@ -939,8 +939,8 @@
         <target state="translated">Card type</target>
       </trans-unit>
       <trans-unit id="makeCopy.layout.title" datatype="html">
-        <source>Welk model is je identiteitskaart?</source>
-        <target state="translated">Which model is your ID card?</target>
+        <source>Welk model is je document?</source>
+        <target state="translated">Which model is your document?</target>
       </trans-unit>
       <trans-unit id="makeCopy.fileUnreadable" datatype="html">
         <source>Deze afbeelding kan niet geopend worden. Kies een JPEG- of PNG-afbeelding.</source>
@@ -1033,6 +1033,46 @@
       <trans-unit id="source.photo.text" datatype="html">
         <source>Met de camera-app van je toestel of een bestaande foto, daarna snij je bij</source>
         <target state="translated">With your device's camera app or an existing photo, then you crop it</target>
+      </trans-unit>
+      <trans-unit id="document.other" datatype="html">
+        <source>Ander document</source>
+        <target state="translated">Other document</target>
+      </trans-unit>
+      <trans-unit id="document.other.description" datatype="html">
+        <source>Bijvoorbeeld een paspoort of verblijfskaart. Zonder voorinstellingen: je maakt zelf zwart wat je wil.</source>
+        <target state="translated">For example a passport or residence card. No presets: you black out whatever you want.</target>
+      </trans-unit>
+      <trans-unit id="crop.hint.free" datatype="html">
+        <source>Sleep het kader over je document. Versleep een hoek om het kader in elke richting groter of kleiner te maken.</source>
+        <target state="translated">Drag the frame over your document. Drag a corner to make it larger or smaller in any direction.</target>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.title" datatype="html">
+        <source>Document</source>
+        <target state="translated">Document</target>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.question" datatype="html">
+        <source>Hoe wil je het document toevoegen?</source>
+        <target state="translated">How do you want to add the document?</target>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.capture" datatype="html">
+        <source>Neem scan document</source>
+        <target state="translated">Scan document</target>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.photoAlt" datatype="html">
+        <source>Foto document</source>
+        <target state="translated">Photo of the document</target>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.cancel" datatype="html">
+        <source>Scan document annuleren</source>
+        <target state="translated">Cancel document scan</target>
+      </trans-unit>
+      <trans-unit id="makeCopy.document.download" datatype="html">
+        <source>Scan document downloaden</source>
+        <target state="translated">Download document scan</target>
+      </trans-unit>
+      <trans-unit id="makeCopy.side.document" datatype="html">
+        <source>Document</source>
+        <target state="translated">Document</target>
       </trans-unit>
     </body>
   </file>

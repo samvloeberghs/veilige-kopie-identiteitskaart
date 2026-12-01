@@ -3,6 +3,7 @@ import {
     computeCardCrop,
     computePhotoCardCrop,
     cropRectToCardCrop,
+    fullImageCrop,
     hasSameOrientation,
     initialCropRect,
     moveCropRect,
@@ -118,5 +119,38 @@ describe('crop rectangle', () => {
         const crop = cropRectToCardCrop({ x: 10, y: 20, width: 4000, height: 2500 }, 3000);
 
         expect(crop).toEqual({ sx: 10, sy: 20, sw: 4000, sh: 2500, outWidth: 3000, outHeight: 1875 });
+    });
+
+    it('caps the longest edge of a portrait frame and keeps its shape', () => {
+        const crop = cropRectToCardCrop({ x: 0, y: 0, width: 2000, height: 4000 }, 3000);
+
+        expect(crop.outWidth).toBe(1500);
+        expect(crop.outHeight).toBe(3000);
+    });
+});
+
+describe('free crop rectangle (other document)', () => {
+    it('starts centered at 80% of the photo, in the photo\'s own shape', () => {
+        expect(initialCropRect(3000, 4000, 0.8, true)).toEqual({ x: 300, y: 400, width: 2400, height: 3200 });
+    });
+
+    it('lets width and height follow the pointer independently', () => {
+        const rect = { x: 400, y: 500, width: 1600, height: 1000 };
+
+        expect(resizeCropRect(rect, 'bottomRight', { x: 1000, y: 2900 }, 4000, 3000, 100, true))
+            .toEqual({ x: 400, y: 500, width: 600, height: 2400 });
+        expect(resizeCropRect(rect, 'topLeft', { x: -50, y: 1450 }, 4000, 3000, 100, true))
+            .toEqual({ x: 0, y: 1400, width: 2000, height: 100 });
+    });
+
+    it('stops at the photo edges', () => {
+        const rect = { x: 400, y: 500, width: 1600, height: 1000 };
+
+        expect(resizeCropRect(rect, 'bottomRight', { x: 9000, y: 9000 }, 4000, 3000, 100, true))
+            .toEqual({ x: 400, y: 500, width: 3600, height: 2500 });
+    });
+
+    it('keeps the whole image for a camera shot', () => {
+        expect(fullImageCrop(4000, 3000, 8000)).toEqual({ sx: 0, sy: 0, sw: 4000, sh: 3000, outWidth: 4000, outHeight: 3000 });
     });
 });

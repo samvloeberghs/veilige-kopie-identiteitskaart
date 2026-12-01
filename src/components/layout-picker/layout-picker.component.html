@@ -14,5 +14,17 @@
       <span class="layout__description">{{ layout.description }}</span>
     </button>
   }
+  @let isOtherSelected = selected() === other.id;
+  <button type="button" role="radio" class="layout" [class.layout--selected]="isOtherSelected"
+    [attr.aria-checked]="isOtherSelected" (click)="selected.set(other.id)">
+    <span class="layout__placeholder" aria-hidden="true">
+      <mat-icon>description</mat-icon>
+    </span>
+    <span class="layout__label">
+      <mat-icon class="layout__check">{{ isOtherSelected ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+      {{ other.label }}
+    </span>
+    <span class="layout__description">{{ other.description }}</span>
+  </button>
 </div>
 <p class="source" i18n="@@layout.source">Voorbeeldafbeeldingen van het <a class="link" [href]="ibzUrl" target="_blank" rel="noopener">Rijksregister (IBZ)</a>, waar je ook meer uitleg vindt over de verschillende modellen.</p>

@@ -162,6 +162,11 @@
   aspect-ratio: 16/10;
   position: relative;
 
+  // Any other document keeps its own shape.
+  &--free {
+    aspect-ratio: auto;
+  }
+
   &__photo {
     display: flex;
     text-align: center;

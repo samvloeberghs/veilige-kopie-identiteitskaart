@@ -9,6 +9,9 @@ import { RedactionPreset } from './redaction';
  * resize or remove, and the preset button toggles it off again. To drop presets, return empty lists.
  */
 export type EidLayoutId = 'euNew' | 'new' | 'old';
+/** Any other document (passport, residence permit, ...): no presets, the user blacks out whatever they want. */
+export const OTHER_DOCUMENT_ID = 'other';
+export type DocumentTypeId = EidLayoutId | typeof OTHER_DOCUMENT_ID;
 export type CardSide = 'front' | 'back';
 
 export interface EidLayout {
@@ -135,6 +138,12 @@ export const EID_LAYOUTS: readonly EidLayout[] = [
     },
 ];
 
-export function findEidLayout(id: EidLayoutId | undefined): EidLayout | undefined {
+export const OTHER_DOCUMENT = {
+    id: OTHER_DOCUMENT_ID,
+    label: $localize`:@@document.other:Ander document`,
+    description: $localize`:@@document.other.description:Bijvoorbeeld een paspoort of verblijfskaart. Zonder voorinstellingen: je maakt zelf zwart wat je wil.`,
+} as const;
+
+export function findEidLayout(id: DocumentTypeId | undefined): EidLayout | undefined {
     return EID_LAYOUTS.find((layout) => layout.id === id);
 }
