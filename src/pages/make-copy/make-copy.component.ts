@@ -23,6 +23,8 @@ interface State {
         showScanPreviewLoading: boolean;
         showPhoto: boolean;
         photoUrl?: string;
+        /** Decoded upfront, so the combined copy can be built synchronously within the click's user activation. */
+        photo?: HTMLImageElement;
         mediaStream?: MediaStream;
     }
     'back': {
@@ -30,6 +32,8 @@ interface State {
         showScanPreviewLoading: boolean;
         showPhoto: boolean;
         photoUrl?: string;
+        /** Decoded upfront, so the combined copy can be built synchronously within the click's user activation. */
+        photo?: HTMLImageElement;
         mediaStream?: MediaStream;
     }
 }
@@ -110,14 +114,14 @@ export default class MakeCopyComponent implements OnDestroy {
             this.state[side].showPhoto = false;
             this.state[side].showScanPreview = false;
             this.state[side].photoUrl = undefined;
-            this.state[side].photoUrl = undefined;
+            this.state[side].photo = undefined;
             this.state[side].mediaStream?.getTracks().forEach((track) => track.stop());
         }
 
         if (command === 'preview') {
             if ((this.reasonNgModel.control as FormControl).invalid) {
                 (this.reasonNgModel.control as FormControl).markAsTouched();
-                this.#window.scrollTo({ top: 0, behavior: 'smooth' });
+                this.#document.getElementById('reason')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 this.#matSnackBar.open('Reden ontbreekt', 'Sluit', {
                     duration: 10000,
                 });
@@ -129,9 +133,8 @@ export default class MakeCopyComponent implements OnDestroy {
         }
 
         if (command === 'download') {
-            const objectURL = this.state[side].photoUrl as string;
             const fileName = `${ side }_${ (new Date()).toISOString() }.jpg`;
-            this.#createLinkAndDownload(objectURL, fileName);
+            void this.#saveFile(this.state[side].photoUrl as string, fileName);
         }
     }
 
@@ -150,16 +153,18 @@ export default class MakeCopyComponent implements OnDestroy {
             watermarkText: this.reason,
             descriptiveText: fullReason,
         });
+        const photo = new Image();
+        photo.src = this.state[side].photoUrl as string;
+        this.state[side].photo = photo;
         this.state[side].showPhoto = true;
         this.state[side].showScanPreview = false;
         this.state[side].mediaStream?.getTracks().forEach((track) => track.stop());
     }
 
-    async downloadCombo(type: 'image' | 'pdf'): Promise<void> {
-        const [front, back] = await Promise.all([
-            this.#loadImage(this.state['front'].photoUrl as string),
-            this.#loadImage(this.state['back'].photoUrl as string),
-        ]);
+    // Synchronous on purpose: iOS only allows sharing / downloading within the click's user activation.
+    downloadCombo(type: 'image' | 'pdf'): void {
+        const front = this.state['front'].photo as HTMLImageElement;
+        const back = this.state['back'].photo as HTMLImageElement;
 
         // Stack both sides at full resolution; scale the back to the width of the front if they differ.
         const width = front.naturalWidth;
@@ -174,14 +179,7 @@ export default class MakeCopyComponent implements OnDestroy {
 
         const fileName = `${ (new Date()).toISOString() }.jpg`;
         const description = `(${ this.now.toLocaleDateString() } - Voorkant en achterkant) - Reden kopie: ${ this.reason }`;
-        this.#createLinkAndDownload(this.#imageHandlingService.toJpegWithExif(canvas, description), fileName);
-    }
-
-    async #loadImage(src: string): Promise<HTMLImageElement> {
-        const image = new Image();
-        image.src = src;
-        await image.decode();
-        return image;
+        void this.#saveFile(this.#imageHandlingService.toJpegWithExif(canvas, description), fileName);
     }
 
     #showPreview(side: 'front' | 'back'): void {
@@ -216,22 +214,56 @@ export default class MakeCopyComponent implements OnDestroy {
         });
     }
 
-    #createLinkAndDownload(objectURL: string, fileName: string): void {
-        const linkElement = this.#document.createElement('a');
-        linkElement.href = objectURL;
-        linkElement.style.display = 'none';
-        linkElement.download = fileName;
-        // Using dispatchEvent is necessary as link.click() does not work on the latest firefox
-        linkElement.dispatchEvent(
-            new MouseEvent('click', { bubbles: true, cancelable: true, view: this.#window }),
-        );
-        setTimeout(() => {
-            // For Firefox it is necessary to delay revoking the ObjectURL
-            URL.revokeObjectURL(objectURL);
-            linkElement.remove();
-        }, 100);
+    /**
+     * Mobile browsers (notably every browser on iOS) ignore `<a download>` for data URLs, so on touch devices
+     * the share sheet is used instead: it offers "Save image" / "Save to Files". Desktop keeps a regular download.
+     */
+    async #saveFile(dataUrl: string, fileName: string): Promise<void> {
+        const file = this.#dataUrlToFile(dataUrl, fileName);
+        const navigator = this.#window.navigator as Navigator | undefined;
+        const isTouchDevice = this.#window.matchMedia?.('(pointer: coarse)').matches;
+
+        if (isTouchDevice && navigator?.canShare?.({ files: [file] })) {
+            try {
+                await navigator.share({ files: [file] });
+                return;
+            } catch (error) {
+                if ((error as DOMException).name === 'AbortError') {
+                    return;
+                }
+                // Share not allowed (e.g. lost user activation): fall back to a regular download.
+            }
+        }
+
+        this.#downloadFile(file);
     }
 
+    #downloadFile(file: File): void {
+        const objectURL = URL.createObjectURL(file);
+        const linkElement = this.#document.createElement('a');
+        linkElement.href = objectURL;
+        linkElement.download = file.name;
+        linkElement.style.display = 'none';
+        // Safari and Firefox only follow links that are attached to the document.
+        this.#document.body.appendChild(linkElement);
+        linkElement.click();
+        setTimeout(() => {
+            // Revoking immediately can cancel the download in Firefox and Safari.
+            URL.revokeObjectURL(objectURL);
+            linkElement.remove();
+        }, 1000);
+    }
+
+    #dataUrlToFile(dataUrl: string, fileName: string): File {
+        const [header, base64] = dataUrl.split(',');
+        const mimeType = header.match(/data:(.*?);/)?.[1] ?? 'image/jpeg';
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+        }
+        return new File([bytes], fileName, { type: mimeType });
+    }
 
     #listenToSearchParams(): void {
         // queryParams emits synchronously on subscribe, so `reason` is set before the first render.

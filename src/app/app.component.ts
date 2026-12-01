@@ -3,7 +3,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { MediaMatcher } from '@angular/cdk/layout';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
-import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
+import { MatSidenav, MatSidenavContainer, MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -40,6 +40,10 @@ export class AppComponent implements OnDestroy {
     @ViewChild('sideNav')
     private readonly sideNav!: MatSidenav;
 
+    // The sidenav content is the scrolling element, not the window, so the router's scroll restoration does not reach it.
+    @ViewChild(MatSidenavContainer)
+    private readonly sidenavContainer?: MatSidenavContainer;
+
     constructor() {
         this.#setupMobileQueryListener();
         this.#setupRouteListener();
@@ -61,7 +65,8 @@ export class AppComponent implements OnDestroy {
             filter((event) => event instanceof NavigationEnd)
         ).subscribe(() => {
             this.sideNav?.close();
-            this.#window.scrollTo(0,0);
+            this.sidenavContainer?.scrollable.scrollTo({ top: 0 });
+            this.#window.scrollTo(0, 0);
         });
     }
 
