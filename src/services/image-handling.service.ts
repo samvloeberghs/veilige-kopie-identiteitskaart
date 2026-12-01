@@ -13,6 +13,8 @@ const BANNER_DESIGN_WIDTH = 640;
 const BANNER_FONT_SIZE = 15;
 const BANNER_LINE_HEIGHT = 20;
 const BANNER_PADDING = 16;
+const BANNER_CREDIT = 'Kopie genomen via veilige-kopie-identiteitskaart.be';
+const BANNER_CREDIT_COLOR = '#555555';
 
 const WATERMARK_FONT_SCALE = 1.4;
 const WATERMARK_LINE_GAP = 2;
@@ -40,7 +42,8 @@ export class ImageHandlingService {
 
         context.font = this.#bannerFont(scale);
         const bannerLines = this.#wrapLines(context, descriptiveText, crop.outWidth - 2 * BANNER_PADDING * scale);
-        const bannerHeight = Math.ceil((bannerLines.length * BANNER_LINE_HEIGHT + BANNER_PADDING / 2) * scale);
+        // +1 line for the credit, which is drawn below the reason.
+        const bannerHeight = Math.ceil(((bannerLines.length + 1) * BANNER_LINE_HEIGHT + BANNER_PADDING / 2) * scale);
 
         canvas.width = crop.outWidth;
         canvas.height = crop.outHeight + bannerHeight;
@@ -86,9 +89,12 @@ export class ImageHandlingService {
         context.fillRect(0, top, width, height);
         context.fillStyle = '#000000';
         context.font = this.#bannerFont(scale);
+        const maxWidth = width - 2 * BANNER_PADDING * scale;
         lines.forEach((line, index) => {
-            context.fillText(line, BANNER_PADDING * scale, top + (index + 1) * BANNER_LINE_HEIGHT * scale, width - 2 * BANNER_PADDING * scale);
+            context.fillText(line, BANNER_PADDING * scale, top + (index + 1) * BANNER_LINE_HEIGHT * scale, maxWidth);
         });
+        context.fillStyle = BANNER_CREDIT_COLOR;
+        context.fillText(BANNER_CREDIT, BANNER_PADDING * scale, top + (lines.length + 1) * BANNER_LINE_HEIGHT * scale, maxWidth);
     }
 
     #drawWatermark(context: CanvasRenderingContext2D, width: number, height: number, text: string): void {

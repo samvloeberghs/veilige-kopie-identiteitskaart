@@ -2,10 +2,10 @@
 export const CARD_ASPECT = 16 / 10;
 
 /**
- * Part of the visible preview that is kept. The on-screen guide covers 80% (see `.video-container__guide`),
- * the crop keeps a little more so card edges are not clipped when the card is not perfectly aligned.
+ * Part of the visible preview that is kept. The preview frame itself is the guide, so the copy contains
+ * exactly what the user sees.
  */
-export const CARD_CROP_FRACTION = 0.88;
+export const CARD_CROP_FRACTION = 1;
 
 /** Longest edge of a single copy. ~700 dpi for an ID card: every detail stays readable, files stay reasonable. */
 export const MAX_OUTPUT_WIDTH = 2400;
@@ -20,9 +20,9 @@ export interface CardCrop {
 }
 
 /**
- * Computes the source rectangle of the video frame that lies under the on-screen guide.
+ * Computes the source rectangle of the video frame that is visible in the preview.
  * The preview shows the video with `object-fit: cover` in a CARD_ASPECT container, so the visible part
- * is the centered CARD_ASPECT crop of the frame; the guide is a centered fraction of that.
+ * is the centered CARD_ASPECT crop of the frame; `cropFraction` keeps a centered part of that.
  */
 export function computeCardCrop(
     videoWidth: number,

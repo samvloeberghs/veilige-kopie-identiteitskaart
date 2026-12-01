@@ -21,7 +21,7 @@ describe('computeCardCrop', () => {
         expect(crop.sy).toBe(40);
     });
 
-    it('keeps only the centered guide fraction of the visible area', () => {
+    it('keeps only the centered fraction of the visible area', () => {
         const crop = computeCardCrop(3840, 2160, 0.5, 10000);
 
         expect(crop.sw).toBe(1728);
