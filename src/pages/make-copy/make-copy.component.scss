@@ -120,10 +120,32 @@
   overflow: hidden;
   position: relative;
 
+  // `cover` + the CARD_ASPECT container: the visible area is exactly what computeCardCrop() assumes.
   &__video {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    padding: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // 80% of the preview; keep in sync with CARD_CROP_FRACTION in card-crop.ts (crop keeps a small margin).
+  &__guide {
+    position: absolute;
+    inset: 10%;
+    border: 2px dashed white;
     border-radius: $gridunit;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  &__guide-hint {
+    position: absolute;
+    top: $gridunit;
+    left: 0;
+    right: 0;
+    color: white;
+    font-size: 0.85em;
   }
 
   &__preview-loading {

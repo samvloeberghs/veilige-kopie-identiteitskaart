@@ -1,147 +1,135 @@
 import { inject, Injectable, DOCUMENT } from '@angular/core';
-import { wrapText } from 'wraptext.js';
-
+import { CardCrop } from './card-crop';
 
 const piexifjs = require('./piexif.js');
 
-// Inspiration: https://www.cssscript.com/demo/fill-image-diagonal-watermark/
+const FONT_FAMILY = 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif';
 
+/** Explicit, higher than the 0.92 browser default: keeps small coloured print and watermark edges crisp. */
+const JPEG_QUALITY = 0.95;
+
+/** All banner measurements are designed for a 640px wide copy and scaled with the actual width. */
+const BANNER_DESIGN_WIDTH = 640;
+const BANNER_FONT_SIZE = 15;
+const BANNER_LINE_HEIGHT = 20;
+const BANNER_PADDING = 16;
+
+const WATERMARK_FONT_SCALE = 1.4;
+const WATERMARK_LINE_GAP = 2;
+/** Two-tone watermark: a faint dark copy under a faint light copy stays visible on light and dark areas, without hiding the print underneath. */
+const WATERMARK_DARK = 'rgba(0, 0, 0, 0.18)';
+const WATERMARK_LIGHT = 'rgba(255, 255, 255, 0.32)';
+
+export interface CopyRenderOptions {
+    source: CanvasImageSource;
+    crop: CardCrop;
+    watermarkText: string;
+    descriptiveText: string;
+}
+
+// Inspiration: https://www.cssscript.com/demo/fill-image-diagonal-watermark/
 @Injectable({ providedIn: 'root' })
 export class ImageHandlingService {
     readonly #document = inject(DOCUMENT);
 
-    #extraHeightForReasonFooter = 48;
-    #canvas!: HTMLCanvasElement;
-    #context!: CanvasRenderingContext2D;
-    #textContext: CanvasRenderingContext2D | null = null;
-    #options!: {
-        hexColor: string;
-        alpha: number;
-        fontSize: number;
-        text: string;
-        descriptiveText: string;
-        image: CanvasImageSource,
-        imageWidth: number,
-        imageHeight: number,
-        gap: number;
-        xOffset: number;
-        yOffset: number;
-        videoWidth: number;
-        videoHeight: number;
+    /** Renders the cropped card with banner and watermark, returns a JPEG data URL with EXIF description. */
+    renderCopy({ source, crop, watermarkText, descriptiveText }: CopyRenderOptions): string {
+        const canvas = this.#document.createElement('canvas');
+        const context = canvas.getContext('2d') as CanvasRenderingContext2D;
+        const scale = crop.outWidth / BANNER_DESIGN_WIDTH;
+
+        context.font = this.#bannerFont(scale);
+        const bannerLines = this.#wrapLines(context, descriptiveText, crop.outWidth - 2 * BANNER_PADDING * scale);
+        const bannerHeight = Math.ceil((bannerLines.length * BANNER_LINE_HEIGHT + BANNER_PADDING / 2) * scale);
+
+        canvas.width = crop.outWidth;
+        canvas.height = crop.outHeight + bannerHeight;
+
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(source, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, crop.outWidth, crop.outHeight);
+
+        this.#drawBanner(context, bannerLines, crop.outWidth, crop.outHeight, bannerHeight, scale);
+        this.#drawWatermark(context, canvas.width, canvas.height, watermarkText);
+
+        return this.toJpegWithExif(canvas, descriptiveText);
     }
 
-    start(hexColor: string, alpha: number, fontSize: number, gap: number, text: string, descriptiveText: string,image: CanvasImageSource, imageWidth: number, imageHeight: number, xOffset: number, yOffset: number, videoWidth: number, videoHeight: number): void {
-        this.#options = {
-            hexColor,
-            alpha,
-            fontSize,
-            gap,
-            text,
-            descriptiveText,
-            image,
-            imageWidth,
-            imageHeight,
-            xOffset,
-            yOffset,
-            videoWidth,
-            videoHeight
-        };
-        this.#canvas = this.#document.createElement('canvas');
-        this.#canvas.width = imageWidth;
-        this.#canvas.height = imageHeight + this.#extraHeightForReasonFooter;
-        this.#textContext = null;
-        this.#context = this.#canvas.getContext('2d') as CanvasRenderingContext2D;
-        this.#context.fillRect(xOffset, yOffset, imageWidth, imageHeight);
-        this.#context.drawImage(image, xOffset, yOffset, videoWidth, videoHeight);
-        this.#drawBanner();
-        this.#drawText();
+    toJpegWithExif(canvas: HTMLCanvasElement, description: string): string {
+        return this.#insertExifData(canvas.toDataURL('image/jpeg', JPEG_QUALITY), description);
     }
 
-    getDataURL(): string {
-        return this.#insertExifData(this.#canvas.toDataURL('image/jpeg'), this.#options.descriptiveText);
+    #bannerFont(scale: number): string {
+        return `400 ${ BANNER_FONT_SIZE * scale }px ${ FONT_FAMILY }`;
     }
 
-    #drawBanner() {
-        this.#context.fillStyle = '#ffffff';
-        this.#context.fillRect(0, this.#options.imageHeight, this.#options.imageWidth, 48);
-        this.#context.fillStyle = '#000000';
-        this.#context.font = '400 15px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"';
-        this.#context.fillText(this.#options.descriptiveText.slice(0, 57), 16, this.#options.imageHeight + 20, this.#options.imageWidth - 32);
-        this.#context.fillText(this.#options.descriptiveText.slice(57, 114), 16, this.#options.imageHeight + 40, this.#options.imageWidth - 32);
-    }
-
-    #drawText() {
-        const redraw = () => {
-            (this.#context as CanvasRenderingContext2D).rotate(315 * Math.PI / 180);
-            (this.#context as CanvasRenderingContext2D).clearRect(0, 0, this.#canvas.width, this.#canvas.height);
-            (this.#context as CanvasRenderingContext2D).drawImage(this.#options.image, this.#options.xOffset, this.#options.yOffset);
-            return (this.#context as CanvasRenderingContext2D).rotate(45 * Math.PI / 180);
-        };
-
-        const makeStyle = () => {
-            const match = this.#options.hexColor.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i) ?? ['ff', 'ff', 'ff', 'ff']
-            return 'rgba(' + (parseInt(match[1], 16)) + ',' + (parseInt(match[2], 16)) + ',' + (parseInt(match[3], 16)) + ',' + this.#options.alpha + ')';
-        }
-
-        let i, j, k, l, ref, ref1, ref2;
-
-        if (this.#canvas == null) {
-            return;
-        }
-        const textSize = this.#options.fontSize * Math.max(15, (Math.min(this.#canvas.width, this.#canvas.height)) / 25);
-
-        if (this.#textContext != null) {
-            redraw();
-        } else {
-            this.#textContext = this.#canvas.getContext('2d') as CanvasRenderingContext2D;
-            this.#textContext.rotate(45 * Math.PI / 180);
-        }
-
-        /*
-        const expandedText = new Array(100).join(text + ' | '); //change the multipler for more lines
-            const maxLines = Math.floor(newHeight / lineHeight);
-
-            wrapText(expandedText, {
-                font: font,
-                maxWidth: (newWidth - lineHeight * 2),
-                maxLines: maxLines,
-            }).lines
-                .map(t => t.join(''))
-                .forEach((line: string, i: number) => {
-                    context.fillText(line, lineHeight, (i + 1) * lineHeight);
-                });
-         */
-
-        this.#textContext.fillStyle = makeStyle();
-        this.#textContext.font = '400 ' + textSize + 'px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"';
-        this.#textContext.shadowOffsetX = 1;
-        this.#textContext.shadowOffsetY = 1;
-        this.#textContext.shadowBlur = 1;
-        this.#textContext.shadowColor = 'rgba(0, 0, 0, 0.6)';
-        const width = (this.#textContext.measureText(this.#options.text)).width;
-        const step = Math.sqrt((Math.pow(this.#canvas.width, 2)) + (Math.pow(this.#canvas.height, 2)));
-        const margin = (this.#textContext.measureText('px')).width;
-        const x = Math.ceil(step / (width + margin));
-        const y = Math.ceil((step / (this.#options.gap * textSize)) / 2);
-        for (i = k = 0, ref = x; (0 <= ref ? k <= ref : k >= ref); i = 0 <= ref ? ++k : --k) {
-            for (j = l = ref1 = -y, ref2 = y; (ref1 <= ref2 ? l <= ref2 : l >= ref2); j = ref1 <= ref2 ? ++l : --l) {
-                this.#textContext.fillText(this.#options.text, (width + margin) * i, this.#options.gap * textSize * j);
+    #wrapLines(context: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+        const lines: string[] = [];
+        let line = '';
+        for (const word of text.split(/\s+/)) {
+            const candidate = line ? `${ line } ${ word }` : word;
+            if (line && context.measureText(candidate).width > maxWidth) {
+                lines.push(line);
+                line = word;
+            } else {
+                line = candidate;
             }
         }
+        if (line) {
+            lines.push(line);
+        }
+        return lines;
     }
 
-    #insertExifData(jpegData: string, reason: string): string {
+    #drawBanner(context: CanvasRenderingContext2D, lines: string[], width: number, top: number, height: number, scale: number): void {
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, top, width, height);
+        context.fillStyle = '#000000';
+        context.font = this.#bannerFont(scale);
+        lines.forEach((line, index) => {
+            context.fillText(line, BANNER_PADDING * scale, top + (index + 1) * BANNER_LINE_HEIGHT * scale, width - 2 * BANNER_PADDING * scale);
+        });
+    }
+
+    #drawWatermark(context: CanvasRenderingContext2D, width: number, height: number, text: string): void {
+        const textSize = WATERMARK_FONT_SCALE * Math.max(15, Math.min(width, height) / 25);
+        const lineHeight = WATERMARK_LINE_GAP * textSize;
+        const shadowOffset = Math.max(1, textSize / 40);
+
+        context.save();
+        context.rotate(Math.PI / 4);
+        context.font = `600 ${ textSize }px ${ FONT_FAMILY }`;
+
+        const step = context.measureText(text).width + context.measureText('px').width;
+        const diagonal = Math.sqrt(width * width + height * height);
+        const columns = Math.ceil(diagonal / step);
+        // In the rotated frame the canvas spans up to ±width/√2 vertically; ±diagonal is always enough.
+        const rows = Math.ceil(diagonal / lineHeight);
+
+        const drawPass = (fillStyle: string, offset: number) => {
+            context.fillStyle = fillStyle;
+            for (let row = -rows; row <= rows; row++) {
+                // Stagger alternate rows by half a word, so no field sits under the same letters on every row.
+                const rowShift = Math.abs(row) % 2 === 1 ? step / 2 : 0;
+                for (let column = -1; column <= columns; column++) {
+                    context.fillText(text, column * step + rowShift + offset, row * lineHeight + offset);
+                }
+            }
+        };
+
+        drawPass(WATERMARK_DARK, shadowOffset);
+        drawPass(WATERMARK_LIGHT, 0);
+        context.restore();
+    }
+
+    #insertExifData(jpegData: string, description: string): string {
         const zeroth: any = {};
-        const exif:any = {};
-        const gps:any = {};
 
-        zeroth[piexifjs.ImageIFD.ImageDescription] = reason;
-        zeroth[piexifjs.ImageIFD.ProcessingSoftware] = "https://veilige-kopie-identiteitskaart.be";
-        zeroth[piexifjs.ImageIFD.Software] = "Veilige Kopie Identiteitskaart";
+        zeroth[piexifjs.ImageIFD.ImageDescription] = description;
+        zeroth[piexifjs.ImageIFD.ProcessingSoftware] = 'https://veilige-kopie-identiteitskaart.be';
+        zeroth[piexifjs.ImageIFD.Software] = 'Veilige Kopie Identiteitskaart';
 
-        const exifObj = {"0th":zeroth, "Exif":exif, "GPS":gps};
-        const exifStr = piexifjs.dump(exifObj);
-
+        const exifStr = piexifjs.dump({ '0th': zeroth, 'Exif': {}, 'GPS': {} });
         return piexifjs.insert(exifStr, jpegData);
     }
 }
