@@ -2,7 +2,7 @@
   <h2 class="make-copy__title">Kopie maken</h2>
 </div>
 <mat-horizontal-stepper #stepper [linear]="true" class="stepper" [@.disabled]="true">
-  <mat-step label="Reden" [completed]="reasonNgModel.valid" state="reason">
+  <mat-step label="Reden" [completed]="isReasonValid" state="reason">
     <h3 class="make-copy__sub-title"
       [class.make-copy__sub-title--error]="reasonNgModel.invalid && (reasonNgModel.dirty || reasonNgModel.touched)">
       <label for="reason">Reden voor de kopie</label></h3>
@@ -33,7 +33,7 @@
     </mat-form-field>
 
     <div class="stepper__actions stepper__actions--first">
-      <button mat-raised-button color="primary" matStepperNext [disabled]="reasonNgModel.invalid">Next</button>
+      <button mat-raised-button color="primary" matStepperNext [disabled]="!isReasonValid">Next</button>
     </div>
 
     <div class="alert alert--info make-copy__alert">

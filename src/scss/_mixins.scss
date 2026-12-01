@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use 'variables' as *;
 
 @mixin base-content {
   padding: 0 $gridunit * 3;

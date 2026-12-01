@@ -1,7 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 @use '@angular/material' as mat;
 
-@import './scss/variables';
+@use './scss/variables' as *;
 
 html, body {
   overscroll-behavior: none;

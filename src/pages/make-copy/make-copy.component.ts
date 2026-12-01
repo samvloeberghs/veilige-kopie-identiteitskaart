@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, inject, OnDestroy, ViewChild, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
+import { afterNextRender, Component, inject, OnDestroy, ViewChild, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,8 +12,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ImageHandlingService } from '../../services/image-handling.service';
 import { WINDOW } from '../../services/window';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
-import { combineLatest, Subject } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { MatMenuModule } from '@angular/material/menu';
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -57,7 +56,7 @@ interface State {
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './make-copy.component.scss'
 })
-export default class MakeCopyComponent implements AfterViewInit, OnDestroy {
+export default class MakeCopyComponent implements OnDestroy {
     @ViewChild('reasonNgModel')
     private readonly reasonNgModel!: NgModel;
 
@@ -71,7 +70,7 @@ export default class MakeCopyComponent implements AfterViewInit, OnDestroy {
     readonly #imageHandlingService = inject(ImageHandlingService);
 
     readonly now = new Date();
-    readonly #viewReady = new Subject<void>();
+    #requestedStepIndex?: number;
 
     reason = '';
 
@@ -88,12 +87,16 @@ export default class MakeCopyComponent implements AfterViewInit, OnDestroy {
         }
     }
 
-    constructor() {
-        this.#listenToSearchParams();
+    // Mirrors the textarea validators (required, minlength 10, maxlength 75). Derived from `reason`
+    // instead of NgModel state, which only settles after the first change detection (NG0100).
+    get isReasonValid(): boolean {
+        return this.reason.length >= 10 && this.reason.length <= 75;
     }
 
-    ngAfterViewInit(): void {
-        this.#viewReady.next();
+    constructor() {
+        this.#listenToSearchParams();
+        // The stepper only exists after the first render; jump to the requested step then.
+        afterNextRender(() => this.#applyRequestedStep());
     }
 
     ngOnDestroy(): void {
@@ -223,21 +226,26 @@ export default class MakeCopyComponent implements AfterViewInit, OnDestroy {
 
 
     #listenToSearchParams(): void {
-        // TODO: untilDestroyed
-        combineLatest([
-            this.#viewReady,
-            this.#activatedRoute.queryParams
-        ])
-            .pipe(
-                map(([_, params]) => params)
-            )
+        // queryParams emits synchronously on subscribe, so `reason` is set before the first render.
+        this.#activatedRoute.queryParams
+            .pipe(takeUntilDestroyed())
             .subscribe((params) => {
                 if (params['reden']) {
                     this.reason = params['reden'];
                 }
-                if (params['stap'] && this.reason.length >= 10 && this.reason.length <= 75) {
-                    this.stepper.selectedIndex = +params['stap'] - 1;
+                if (params['stap'] && this.isReasonValid) {
+                    this.#requestedStepIndex = +params['stap'] - 1;
+                    if (this.stepper) {
+                        this.#applyRequestedStep();
+                    }
                 }
-            })
+            });
+    }
+
+    #applyRequestedStep(): void {
+        if (this.#requestedStepIndex !== undefined) {
+            this.stepper.selectedIndex = this.#requestedStepIndex;
+            this.#requestedStepIndex = undefined;
+        }
     }
 }
