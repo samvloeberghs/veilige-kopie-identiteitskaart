@@ -36,7 +36,6 @@ interface State {
 
 @Component({
     selector: 'vki-make-copy',
-    standalone: true,
     imports: [
         MatButtonModule,
         MatDividerModule,
@@ -56,7 +55,7 @@ interface State {
         }
     ],
     templateUrl: './make-copy.component.html',
-    styleUrl: './make-copy.component.scss',
+    styleUrl: './make-copy.component.scss'
 })
 export default class MakeCopyComponent implements AfterViewInit, OnDestroy {
     @ViewChild('reasonNgModel')

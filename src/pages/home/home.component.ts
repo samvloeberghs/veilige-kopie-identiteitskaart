@@ -8,8 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'vki-home',
-  standalone: true,
+    selector: 'vki-home',
     imports: [
         MatFormFieldModule,
         MatInputModule,
@@ -18,8 +17,8 @@ import { Router } from '@angular/router';
         NgIf,
         FormsModule
     ],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
+    templateUrl: './home.component.html',
+    styleUrl: './home.component.scss'
 })
 export default class HomeComponent implements AfterViewChecked {
     @ViewChild('reasonForm')

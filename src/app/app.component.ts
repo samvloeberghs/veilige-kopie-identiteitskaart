@@ -15,11 +15,10 @@ import { RouteHelper } from '../services/route-helper.service';
 import { MatRippleModule } from '@angular/material/core';
 
 @Component({
-    standalone: true,
     imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule, MatIconModule, MatSidenavModule, MatListModule, NgIf, MatRippleModule],
     selector: 'vki-root',
     templateUrl: './app.component.html',
-    styleUrl: './app.component.scss',
+    styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnDestroy {
     readonly #changeDetectorRef = inject(ChangeDetectorRef);
