@@ -20,7 +20,7 @@ import {
     initialCropRect,
 } from '../../services/card-crop';
 import { dataUrlToBytes } from '../../services/data-url';
-import { DocumentTypeId, EidLayout, findEidLayout, OTHER_DOCUMENT_ID } from '../../services/eid-presets';
+import { DocumentTypeId, EidLayout, findEidLayout, findOtherDocument, OtherDocument } from '../../services/eid-presets';
 import { buildCopyPdf } from '../../services/pdf/copy-pdf';
 import { Redaction } from '../../services/redaction';
 import { takeStillPhoto } from '../../services/still-capture';
@@ -78,7 +78,7 @@ const SIDE_LABELS: Record<Side, SideLabels> = {
     },
 };
 
-/** Any other document is captured once, without front and back. */
+/** Another document with one side is captured once, without front and back. */
 const DOCUMENT_LABELS: SideLabels = {
     title: $localize`:@@makeCopy.document.title:Document`,
     question: $localize`:@@makeCopy.document.question:Hoe wil je het document toevoegen?`,
@@ -170,13 +170,18 @@ export default class MakeCopyComponent implements OnDestroy {
         return findEidLayout(this.layoutId);
     }
 
-    get isOtherDocument(): boolean {
-        return this.layoutId === OTHER_DOCUMENT_ID;
+    get otherDocument(): OtherDocument | undefined {
+        return findOtherDocument(this.layoutId);
     }
 
-    /** An ID card has a front and a back; any other document is captured once (stored as `front`). */
+    /** Not a Belgian eID: free framing, no presets, scaled to the page in the PDF. */
+    get isOtherDocument(): boolean {
+        return !!this.otherDocument;
+    }
+
+    /** An ID card has a front and a back; a one-sided document is captured once (stored as `front`). */
     get sides(): readonly Side[] {
-        return this.isOtherDocument ? ['front'] : ['front', 'back'];
+        return this.otherDocument?.sides === 1 ? ['front'] : ['front', 'back'];
     }
 
     get isComboReady(): boolean {
@@ -193,17 +198,21 @@ export default class MakeCopyComponent implements OnDestroy {
         afterNextRender(() => this.#applyRequestedStep());
     }
 
-    /** Switching between an ID card and another document changes the frame and the sides: start the capture over. */
+    /**
+     * Switching between an ID card and another document, or between one and two sides, changes the frame
+     * and the sides: start the capture over. Switching between eID layouts keeps it.
+     */
     setLayout(layoutId: DocumentTypeId | undefined): void {
-        const wasOther = this.isOtherDocument;
+        const kind = () => this.otherDocument?.id ?? 'eid';
+        const previousKind = kind();
         this.layoutId = layoutId;
-        if (wasOther !== this.isOtherDocument) {
+        if (previousKind !== kind()) {
             (['front', 'back'] as const).forEach((side) => this.handleScan(side, 'cancel'));
         }
     }
 
     labelsFor(side: Side): SideLabels {
-        return this.isOtherDocument ? DOCUMENT_LABELS : SIDE_LABELS[side];
+        return this.sides.length === 1 ? DOCUMENT_LABELS : SIDE_LABELS[side];
     }
 
     ngOnDestroy(): void {

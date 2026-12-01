@@ -113,4 +113,24 @@ describe('buildCopyPdf', () => {
         expect(Number(height)).toBeCloseTo(227 * mm, 1);
         expect(Number(width)).toBeCloseTo(227 * mm * 2100 / 2970, 1);
     });
+
+    it('fits a front and back of another document on one page together', () => {
+        const mm = 72 / 25.4;
+        const pdf = latin1(buildCopyPdf({
+            cards: [{ bytes: fakeJpeg(1), width: 2100, height: 2970 }, { bytes: fakeJpeg(2), width: 2100, height: 2970 }],
+            description: '(01/12/2026 - Voorkant en achterkant) - Reden kopie: Aanvraag huurwaarborg',
+            credit: 'Kopie genomen via veilige-kopie-identiteitskaart.be',
+            title: 'Veilige kopie',
+            creator: 'https://veilige-kopie-identiteitskaart.be',
+            creationDate: new Date(),
+            fitToPage: true,
+        }));
+
+        const heights = [...pdf.matchAll(/q [\d.]+ 0 0 ([\d.]+) [\d.]+ ([\d.]+) cm \/Im\d Do Q/g)].map((match) => Number(match[1]));
+        expect(heights).toHaveLength(2);
+        // (227 mm - 10 mm gap) / 2 each.
+        heights.forEach((height) => expect(height).toBeCloseTo(108.5 * mm, 1));
+        const lowestImageY = Math.min(...[...pdf.matchAll(/q [\d.]+ 0 0 [\d.]+ [\d.]+ ([\d.]+) cm \/Im\d Do Q/g)].map((match) => Number(match[1])));
+        expect(lowestImageY).toBeGreaterThan(40 * mm);
+    });
 });

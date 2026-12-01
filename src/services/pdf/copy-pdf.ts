@@ -32,7 +32,7 @@ export interface CopyPdfContent {
     title: string;
     creator: string;
     creationDate: Date;
-    /** Any other document than an ID card: one image, as large as fits instead of at card size. */
+    /** Any other document than an ID card: as large as fits (all images together) instead of at card size. */
     fitToPage?: boolean;
 }
 
@@ -42,8 +42,10 @@ export interface CopyPdfContent {
  */
 export function buildCopyPdf({ cards, description, credit, title, creator, creationDate, fitToPage = false }: CopyPdfContent): Uint8Array<ArrayBuffer> {
     const page: PdfPage = { width: A4_WIDTH, height: A4_HEIGHT, images: [], rects: [], texts: [] };
+    // Stacked documents share the height left on the page.
+    const maxHeight = (DOCUMENT_MAX_HEIGHT - (cards.length - 1) * CARD_GAP) / Math.max(1, cards.length);
     const imageWidth = (image: PdfJpeg) => fitToPage
-        ? Math.min(DOCUMENT_MAX_WIDTH, DOCUMENT_MAX_HEIGHT * image.width / image.height)
+        ? Math.min(DOCUMENT_MAX_WIDTH, maxHeight * image.width / image.height)
         : CARD_WIDTH;
     let top = TOP_MARGIN;
     let textX = (A4_WIDTH - CARD_WIDTH) / 2;

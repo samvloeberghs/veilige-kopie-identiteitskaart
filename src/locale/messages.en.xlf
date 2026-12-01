@@ -1034,14 +1034,6 @@
         <source>Met de camera-app van je toestel of een bestaande foto, daarna snij je bij</source>
         <target state="translated">With your device's camera app or an existing photo, then you crop it</target>
       </trans-unit>
-      <trans-unit id="document.other" datatype="html">
-        <source>Ander document</source>
-        <target state="translated">Other document</target>
-      </trans-unit>
-      <trans-unit id="document.other.description" datatype="html">
-        <source>Bijvoorbeeld een paspoort of verblijfskaart. Zonder voorinstellingen: je maakt zelf zwart wat je wil.</source>
-        <target state="translated">For example a passport or residence card. No presets: you black out whatever you want.</target>
-      </trans-unit>
       <trans-unit id="crop.hint.free" datatype="html">
         <source>Sleep het kader over je document. Versleep een hoek om het kader in elke richting groter of kleiner te maken.</source>
         <target state="translated">Drag the frame over your document. Drag a corner to make it larger or smaller in any direction.</target>
@@ -1081,6 +1073,22 @@
       <trans-unit id="redact.info.ask.generic" datatype="html">
         <source>Vraagt de aanvrager om alle gegevens zichtbaar te laten? Neem dat niet zomaar aan: vraag welke gegevens echt nodig zijn en waarom.</source>
         <target state="translated">Does the requester ask you to leave all details visible? Don't just accept that: ask which details are really needed and why.</target>
+      </trans-unit>
+      <trans-unit id="document.otherTwoSides" datatype="html">
+        <source>Ander document met voor- en achterkant</source>
+        <target state="translated">Other document with front and back</target>
+      </trans-unit>
+      <trans-unit id="document.otherTwoSides.description" datatype="html">
+        <source>Bijvoorbeeld een rijbewijs of verblijfskaart. Je voegt twee afbeeldingen toe en maakt zelf zwart wat je wil.</source>
+        <target state="translated">For example a driving licence or residence card. You add two images and black out whatever you want.</target>
+      </trans-unit>
+      <trans-unit id="document.otherOneSide" datatype="html">
+        <source>Ander document met één kant</source>
+        <target state="translated">Other document with one side</target>
+      </trans-unit>
+      <trans-unit id="document.otherOneSide.description" datatype="html">
+        <source>Bijvoorbeeld een paspoortpagina of een attest. Je voegt één afbeelding toe en maakt zelf zwart wat je wil.</source>
+        <target state="translated">For example a passport page or a certificate. You add one image and black out whatever you want.</target>
       </trans-unit>
     </body>
   </file>

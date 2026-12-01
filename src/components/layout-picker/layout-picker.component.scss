@@ -6,13 +6,8 @@
 
 .layouts {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: $gridunit * 2;
-
-  // Three eID layouts and "other document": two rows of two.
-  @media only screen and (min-width: 720px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .layout {
@@ -49,6 +44,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: $gridunit;
     aspect-ratio: 880 / 280;
     border-radius: 4px;
     background: #f2f2f2;

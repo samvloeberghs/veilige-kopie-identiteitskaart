@@ -1034,14 +1034,6 @@
         <source>Met de camera-app van je toestel of een bestaande foto, daarna snij je bij</source>
         <target state="translated">Avec l'appareil photo de votre téléphone ou une photo existante, puis vous la recadrez</target>
       </trans-unit>
-      <trans-unit id="document.other" datatype="html">
-        <source>Ander document</source>
-        <target state="translated">Autre document</target>
-      </trans-unit>
-      <trans-unit id="document.other.description" datatype="html">
-        <source>Bijvoorbeeld een paspoort of verblijfskaart. Zonder voorinstellingen: je maakt zelf zwart wat je wil.</source>
-        <target state="translated">Par exemple un passeport ou un titre de séjour. Sans préréglages : vous noircissez vous-même ce que vous voulez.</target>
-      </trans-unit>
       <trans-unit id="crop.hint.free" datatype="html">
         <source>Sleep het kader over je document. Versleep een hoek om het kader in elke richting groter of kleiner te maken.</source>
         <target state="translated">Faites glisser le cadre sur votre document. Faites glisser un coin pour l'agrandir ou le réduire dans n'importe quelle direction.</target>
@@ -1081,6 +1073,22 @@
       <trans-unit id="redact.info.ask.generic" datatype="html">
         <source>Vraagt de aanvrager om alle gegevens zichtbaar te laten? Neem dat niet zomaar aan: vraag welke gegevens echt nodig zijn en waarom.</source>
         <target state="translated">Le demandeur exige que toutes les données restent visibles ? Ne l'acceptez pas d'office : demandez quelles données sont vraiment nécessaires et pourquoi.</target>
+      </trans-unit>
+      <trans-unit id="document.otherTwoSides" datatype="html">
+        <source>Ander document met voor- en achterkant</source>
+        <target state="translated">Autre document avec recto et verso</target>
+      </trans-unit>
+      <trans-unit id="document.otherTwoSides.description" datatype="html">
+        <source>Bijvoorbeeld een rijbewijs of verblijfskaart. Je voegt twee afbeeldingen toe en maakt zelf zwart wat je wil.</source>
+        <target state="translated">Par exemple un permis de conduire ou un titre de séjour. Vous ajoutez deux images et noircissez vous-même ce que vous voulez.</target>
+      </trans-unit>
+      <trans-unit id="document.otherOneSide" datatype="html">
+        <source>Ander document met één kant</source>
+        <target state="translated">Autre document avec une seule face</target>
+      </trans-unit>
+      <trans-unit id="document.otherOneSide.description" datatype="html">
+        <source>Bijvoorbeeld een paspoortpagina of een attest. Je voegt één afbeelding toe en maakt zelf zwart wat je wil.</source>
+        <target state="translated">Par exemple une page de passeport ou une attestation. Vous ajoutez une image et noircissez vous-même ce que vous voulez.</target>
       </trans-unit>
     </body>
   </file>
