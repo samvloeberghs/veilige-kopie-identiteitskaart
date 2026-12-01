@@ -1,0 +1,88 @@
+@use '../../scss/variables' as *;
+
+$corner: 28px;
+
+:host {
+  display: block;
+}
+
+.surface {
+  position: relative;
+  overflow: hidden;
+  border-radius: $gridunit;
+  line-height: 0;
+  touch-action: none;
+  user-select: none;
+
+  &__image {
+    width: 100%;
+    pointer-events: none;
+  }
+}
+
+.frame {
+  position: absolute;
+  outline: 2px solid #fff;
+  // Darkens everything outside the frame.
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55);
+  cursor: move;
+
+  &--dragging {
+    outline-style: dashed;
+  }
+
+  &__corner {
+    position: absolute;
+    width: $corner;
+    height: $corner;
+    border: 0 solid #fff;
+
+    &--topLeft {
+      top: -4px;
+      left: -4px;
+      border-width: 4px 0 0 4px;
+      cursor: nwse-resize;
+    }
+
+    &--topRight {
+      top: -4px;
+      right: -4px;
+      border-width: 4px 4px 0 0;
+      cursor: nesw-resize;
+    }
+
+    &--bottomLeft {
+      bottom: -4px;
+      left: -4px;
+      border-width: 0 0 4px 4px;
+      cursor: nesw-resize;
+    }
+
+    &--bottomRight {
+      right: -4px;
+      bottom: -4px;
+      border-width: 0 4px 4px 0;
+      cursor: nwse-resize;
+    }
+  }
+}
+
+.controls {
+  padding: $gridunit;
+
+  &__hint {
+    margin: 0 0 $gridunit;
+    font-size: 0.9em;
+    color: #444;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $gridunit * 0.5;
+  }
+
+  &__confirm {
+    margin-left: auto;
+  }
+}

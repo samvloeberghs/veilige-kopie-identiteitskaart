@@ -1,7 +1,8 @@
 <div class="make-copy">
   <h2 class="make-copy__title" i18n="@@makeCopy.title">Kopie maken</h2>
 </div>
-<mat-horizontal-stepper #stepper [linear]="true" class="stepper" [@.disabled]="true">
+<mat-horizontal-stepper #stepper [linear]="true" class="stepper" [@.disabled]="true"
+  (selectionChange)="onStepChange($event.selectedIndex)">
   <mat-step label="Reden" i18n-label="@@makeCopy.step.reason" [completed]="isReasonValid" state="reason">
     <h3 class="make-copy__sub-title"
       [class.make-copy__sub-title--error]="reasonNgModel.invalid && (reasonNgModel.dirty || reasonNgModel.touched)">
@@ -33,10 +34,6 @@
       }
     </mat-form-field>
 
-    <div class="stepper__actions stepper__actions--first">
-      <button mat-raised-button color="primary" matStepperNext [disabled]="!isReasonValid" i18n="@@makeCopy.next">Volgende</button>
-    </div>
-
     <div class="alert alert--info make-copy__alert">
       <mat-icon class="alert__icon">info</mat-icon>
       <p class="alert__description" i18n="@@common.dataSafe">
@@ -45,168 +42,103 @@
       </p>
     </div>
   </mat-step>
+  <mat-step label="Type kaart" i18n-label="@@makeCopy.step.layout" [completed]="!!layoutId" state="layout">
+    <h3 class="make-copy__sub-title" id="layout-title" i18n="@@makeCopy.layout.title">Welk model is je identiteitskaart?</h3>
+    <vki-layout-picker [(selected)]="layoutId" />
+  </mat-step>
   <mat-step label="Kopie identiteitskaart" i18n-label="@@makeCopy.step.scan" state="scan">
     <div class="scan-body">
-      <div class="scan-body__part">
-        <h3 class="make-copy__sub-title" i18n="@@makeCopy.front.title">Voorkant document</h3>
-        <!--
-        <button type="button" mat-stroked-button color="accent" (click)="handleScan('front', 'preview')"
-          *ngIf="state.front.showPhoto">
-          <mat-icon>document_scanner</mat-icon>
-          Opnieuw
-        </button>
-        -->
+      @for (side of sides; track side) {
+        @let sideState = state[side];
+        @let labels = sideLabels[side];
+        <div class="scan-body__part">
+          <h3 class="make-copy__sub-title">{{ labels.title }}</h3>
 
-        <div class="frame">
-          @if (!state.front.showScanPreview && !state.front.showPhoto) {
-            <button type="button" class="placeholder" (click)="handleScan('front', 'preview')"
-              >
-              <mat-icon class="placeholder__icon" color="accent">document_scanner</mat-icon>
-              <span class="placeholder__text" i18n="@@makeCopy.front.placeholder">Klik / duw hier om de voorkant van je identiteitskaart (of ander document) te scannen</span>
-            </button>
-          }
-          @if (state.front.showScanPreview) {
-            <div class="video-container" id="video-container-front">
-              <video id="video-front" class="video-container__video" autoplay webkit-playsinline
-              playsinline></video>
-              <span class="video-container__hint" aria-hidden="true" i18n="@@makeCopy.frameHint">Plaats de kaart binnen het kader</span>
-              @if (!state.front.showScanPreviewLoading) {
-                <button type="button" aria-label="Neem scan voorkant" i18n-aria-label="@@makeCopy.front.capture"
-                  (click)="takePicture('front')"
-                  class="video-container__take-picture"
-                  >
-                  <span class="video-container__take-picture-icon-wrapper">
-                    <mat-icon>camera</mat-icon>
-                  </span>
+          <div class="frame">
+            @if (!sideState.showScanPreview && !sideState.raw && !sideState.source) {
+              <vki-source-choice #choice
+                [question]="labels.question"
+                (scanChosen)="handleScan(side, 'preview')"
+                (photoChosen)="pickFile(choice)"
+                (fileSelected)="onFileSelected(side, $event)" />
+            }
+            @if (sideState.showScanPreview) {
+              <div class="video-container">
+                <video id="video-{{ side }}" class="video-container__video" autoplay webkit-playsinline playsinline></video>
+                <span class="video-container__hint" aria-hidden="true" i18n="@@makeCopy.frameHint">Plaats de kaart binnen het kader</span>
+                @if (sideState.showScanPreviewLoading) {
+                  <mat-progress-spinner
+                    color="primary"
+                    mode="indeterminate"
+                    [diameter]="32"
+                    class="video-container__preview-loading">
+                  </mat-progress-spinner>
+                } @else {
+                  <button type="button" [attr.aria-label]="labels.capture"
+                    (click)="takePicture(side)"
+                    class="video-container__take-picture">
+                    <span class="video-container__take-picture-icon-wrapper">
+                      <mat-icon>camera</mat-icon>
+                    </span>
+                  </button>
+                }
+              </div>
+            }
+            @if (sideState.source && sideState.crop) {
+              <vki-crop-editor
+                [imageUrl]="sideState.sourcePreviewUrl!"
+                [imageWidth]="sideState.source.width"
+                [imageHeight]="sideState.source.height"
+                [imageAlt]="labels.photoAlt"
+                [cancelLabel]="labels.cancel"
+                [crop]="sideState.crop"
+                (cropChange)="setCrop(side, $event)"
+                (rotated)="rotateSource(side)"
+                (confirmed)="confirmCrop(side)"
+                (cancelled)="handleScan(side, 'cancel')" />
+            }
+            @if (sideState.raw && sideState.editing) {
+              <vki-redact-editor
+                [imageUrl]="sideState.rawPreviewUrl!"
+                [imageAlt]="labels.photoAlt"
+                [cancelLabel]="labels.cancel"
+                [presets]="layout?.presets?.[side] ?? []"
+                [fields]="layout?.fields?.[side] ?? []"
+                [redactions]="sideState.redactions"
+                (redactionsChange)="setRedactions(side, $event)"
+                (confirmed)="confirmRedactions(side)"
+                (cancelled)="handleScan(side, 'cancel')" />
+            }
+            @if (sideState.raw && !sideState.editing && sideState.photoUrl) {
+              <div class="photo-container">
+                <img [src]="sideState.photoUrl" [alt]="labels.photoAlt" class="photo-container__photo">
+                <button type="button" mat-mini-fab color="warn" [attr.aria-label]="labels.cancel"
+                  (click)="handleScan(side, 'cancel')"
+                  class="photo-container__cancel">
+                  <mat-icon>close_small</mat-icon>
                 </button>
-              }
-              @if (state.front.showScanPreviewLoading) {
-                <mat-progress-spinner
-                  color="primary"
-                  mode="indeterminate"
-                  [diameter]="32"
-                  class="video-container__preview-loading">
-                </mat-progress-spinner>
-              }
-            </div>
-          }
-          @if (state.front.showPhoto) {
-            <div class="photo-container">
-              <img [src]="state.front.photoUrl" alt="Foto voorkant identiteitskaart" i18n-alt="@@makeCopy.front.photoAlt" class="photo-container__photo">
-              <button type="button" mat-mini-fab color="warn" aria-label="Scan voorkant annuleren" i18n-aria-label="@@makeCopy.front.cancel"
-                (click)="handleScan('front', 'cancel')"
-                class="photo-container__cancel">
-                <mat-icon>close_small</mat-icon>
-              </button>
-              <button type="button" mat-mini-fab color="primary" aria-label="Scan voorkant downloaden" i18n-aria-label="@@makeCopy.front.download"
-                class="photo-container__download"
-                [matMenuTriggerFor]="downloadBackMenu">
-                <mat-icon>download</mat-icon>
-              </button>
-              <mat-menu #downloadBackMenu="matMenu">
-                <button type="button" mat-menu-item (click)="handleScan('front', 'download')" i18n="@@makeCopy.downloadJpeg">Download als
-                  JPEG afbeelding
+                <button type="button" mat-mini-fab aria-label="Zwarte zones aanpassen" i18n-aria-label="@@makeCopy.editRedactions"
+                  (click)="editRedactions(side)"
+                  class="photo-container__edit">
+                  <mat-icon>format_paint</mat-icon>
                 </button>
-                <!--
-                <button type="button" mat-menu-item (click)="handleScan('front', 'download')">Download als
-                  PDF
+                <button type="button" mat-mini-fab color="primary" [attr.aria-label]="labels.download"
+                  class="photo-container__download"
+                  [matMenuTriggerFor]="downloadMenu">
+                  <mat-icon>download</mat-icon>
                 </button>
-                -->
-              </mat-menu>
-            </div>
-          }
-        </div>
-      </div>
-      <div class="scan-body__part">
-        <h3 class="make-copy__sub-title" i18n="@@makeCopy.back.title">Achterkant document</h3>
-        <!--
-        <button type="button" mat-stroked-button color="accent" (click)="handleScan('back', 'preview')"
-          *ngIf="state.back.showPhoto">
-          <mat-icon>document_scanner</mat-icon>
-          Opnieuw
-        </button>
-        -->
+                <mat-menu #downloadMenu="matMenu">
+                  <button type="button" mat-menu-item (click)="handleScan(side, 'download')" i18n="@@makeCopy.downloadJpeg">Download als
+                    JPEG afbeelding
+                  </button>
+                  <button type="button" mat-menu-item (click)="handleScan(side, 'pdf')" i18n="@@makeCopy.downloadPdf">Download als PDF</button>
+                </mat-menu>
+              </div>
+            }
+          </div>
 
-        <div class="frame">
-          @if (!state.back.showScanPreview && !state.back.showPhoto) {
-            <button type="button" class="placeholder" (click)="handleScan('back', 'preview')"
-              >
-              <mat-icon class="placeholder__icon" color="accent">document_scanner</mat-icon>
-              <span class="placeholder__text" i18n="@@makeCopy.back.placeholder">Klik / duw hier om de achterkant van je identiteitskaart (of ander document) te scannen</span>
-            </button>
-          }
-          @if (state.back.showScanPreview) {
-            <div class="video-container" id="video-container-back">
-              <video id="video-back" class="video-container__video" autoplay webkit-playsinline
-              playsinline></video>
-              <span class="video-container__hint" aria-hidden="true" i18n="@@makeCopy.frameHint">Plaats de kaart binnen het kader</span>
-              @if (!state.back.showScanPreviewLoading) {
-                <button type="button" aria-label="Neem scan achterkant" i18n-aria-label="@@makeCopy.back.capture"
-                  (click)="takePicture('back')"
-                  class="video-container__take-picture">
-                  <span class="video-container__take-picture-icon-wrapper">
-                    <mat-icon>camera</mat-icon>
-                  </span>
-                </button>
-              }
-              @if (state.back.showScanPreviewLoading) {
-                <mat-icon class="video-container__preview-loading">
-                  loading
-                </mat-icon>
-              }
-              @if (state.back.showScanPreviewLoading) {
-                <mat-progress-spinner
-                  color="primary"
-                  mode="indeterminate"
-                  [diameter]="32"
-                  class="video-container__preview-loading">
-                </mat-progress-spinner>
-              }
-            </div>
-          }
-          @if (state.back.showPhoto) {
-            <div class="photo-container">
-              <img [src]="state.back.photoUrl" alt="Foto achterkant identiteitskaart" i18n-alt="@@makeCopy.back.photoAlt" class="photo-container__photo">
-              <button type="button" mat-mini-fab color="warn" aria-label="Scan achterkant annuleren" i18n-aria-label="@@makeCopy.back.cancel"
-                (click)="handleScan('back', 'cancel')"
-                class="photo-container__cancel">
-                <mat-icon>close_small</mat-icon>
-              </button>
-              <button type="button" mat-mini-fab color="primary" aria-label="Scan achterkant downloaden" i18n-aria-label="@@makeCopy.back.download"
-                class="photo-container__download"
-                [matMenuTriggerFor]="downloadBackMenu">
-                <mat-icon>download</mat-icon>
-              </button>
-              <mat-menu #downloadBackMenu="matMenu">
-                <button type="button" mat-menu-item (click)="handleScan('back', 'download')" i18n="@@makeCopy.downloadJpeg">Download als
-                  JPEG afbeelding
-                </button>
-                <!--
-                <button type="button" mat-menu-item (click)="handleScan('back', 'download')">Download als
-                  PDF
-                </button>
-                -->
-              </mat-menu>
-            </div>
-          }
         </div>
-      </div>
-    </div>
-    <div class="stepper__actions">
-      <button mat-raised-button matStepperPrevious i18n="@@makeCopy.previous">Vorige</button>
-      @if (state.back.photoUrl && state.front.photoUrl) {
-        <button mat-raised-button color="primary"
-          [matMenuTriggerFor]="downloadComboMenu" i18n="@@makeCopy.downloadBoth">Download beide scans
-        </button>
       }
-      <mat-menu #downloadComboMenu="matMenu">
-        <button type="button" mat-menu-item (click)="downloadCombo('image')" i18n="@@makeCopy.downloadJpeg">Download als
-          JPEG afbeelding
-        </button>
-        <!--
-        <button type="button" mat-menu-item (click)="handleScan('back', 'download')">Download als PDF</button>
-        -->
-      </mat-menu>
     </div>
   </mat-step>
 
@@ -214,8 +146,35 @@
   <ng-template matStepperIcon="reason">
     <mat-icon>edit_note</mat-icon>
   </ng-template>
+  <ng-template matStepperIcon="layout">
+    <mat-icon>badge</mat-icon>
+  </ng-template>
   <ng-template matStepperIcon="scan">
     <mat-icon>document_scanner</mat-icon>
   </ng-template>
 </mat-horizontal-stepper>
+
+<!-- One bar for all steps, always visible right above the footer. -->
+<div class="actions-bar">
+  <div class="actions-bar__inner">
+    @if (stepper.selectedIndex > 0) {
+      <button mat-raised-button (click)="stepper.previous()" i18n="@@makeCopy.previous">Vorige</button>
+    }
+    <span class="actions-bar__spacer"></span>
+    @if (stepper.selectedIndex < scanStepIndex) {
+      <button mat-raised-button color="primary" (click)="stepper.next()"
+        [disabled]="stepper.selectedIndex === 0 ? !isReasonValid : !layoutId" i18n="@@makeCopy.next">Volgende</button>
+    } @else if (isComboReady) {
+      <button mat-raised-button color="primary"
+        [matMenuTriggerFor]="downloadComboMenu" i18n="@@makeCopy.downloadBoth">Download beide scans
+      </button>
+    }
+    <mat-menu #downloadComboMenu="matMenu">
+      <button type="button" mat-menu-item (click)="downloadCombo('image')" i18n="@@makeCopy.downloadJpeg">Download als
+        JPEG afbeelding
+      </button>
+      <button type="button" mat-menu-item (click)="downloadCombo('pdf')" i18n="@@makeCopy.downloadPdf">Download als PDF</button>
+    </mat-menu>
+  </div>
+</div>
 

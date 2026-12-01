@@ -1,0 +1,31 @@
+@let rect = crop();
+<div class="surface" #surface
+  (pointermove)="pointerMove($event)"
+  (pointerup)="pointerUp($event)"
+  (pointercancel)="pointerUp($event)">
+  <img class="surface__image" [src]="imageUrl()" [alt]="imageAlt()" draggable="false">
+  <div class="frame" data-testid="crop-frame" [class.frame--dragging]="dragging()"
+    [style.left.%]="percent(rect.x, imageWidth())"
+    [style.top.%]="percent(rect.y, imageHeight())"
+    [style.width.%]="percent(rect.width, imageWidth())"
+    [style.height.%]="percent(rect.height, imageHeight())"
+    (pointerdown)="startDrag($event, 'move')">
+    @for (corner of corners; track corner) {
+      <span class="frame__corner frame__corner--{{ corner }}" aria-hidden="true" (pointerdown)="startDrag($event, corner)"></span>
+    }
+  </div>
+</div>
+
+<div class="controls">
+  <p class="controls__hint" i18n="@@crop.hint">Sleep het kader over je kaart. Versleep een hoek om het groter of kleiner te maken.</p>
+  <div class="controls__actions">
+    <button type="button" mat-icon-button [attr.aria-label]="cancelLabel()" (click)="cancelled.emit()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <button type="button" mat-icon-button aria-label="Foto draaien" i18n-aria-label="@@crop.rotate" (click)="rotated.emit()">
+      <mat-icon>rotate_right</mat-icon>
+    </button>
+    <button type="button" mat-raised-button color="primary" class="controls__confirm"
+      (click)="confirmed.emit()" i18n="@@crop.confirm">Bijsnijden</button>
+  </div>
+</div>
