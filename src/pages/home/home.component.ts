@@ -14,6 +14,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { pagePath } from '../../i18n/sites';
 
 @Component({
     selector: 'vki-home',
@@ -51,7 +52,7 @@ export default class HomeComponent {
 
     handleSubmit(event: Event) {
         event.preventDefault();
-        this.#router.navigate(['/kopie-maken'], {
+        this.#router.navigate([pagePath('makeCopy')], {
             queryParams: {
                 reden: this.reason,
                 stap: 2

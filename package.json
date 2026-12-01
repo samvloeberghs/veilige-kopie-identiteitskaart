@@ -6,8 +6,9 @@
     "start": "nx serve",
     "build": "nx build",
     "test": "nx test",
-    "serve:ssr:veilige-kopie-identiteitskaart": "node dist/veilige-kopie-identiteitskaart/server/server.mjs",
-    "serve:dist": "npx ws --http2 --compress -d dist/veilige-kopie-identiteitskaart/browser --static.extensions html"
+    "serve:ssr:veilige-kopie-identiteitskaart": "node dist/sites/nl/server/server.mjs",
+    "serve:dist": "npx ws --http2 --compress -d dist/sites/nl/browser --static.extensions html",
+    "build:sites": "nx build -c production && nx build -c production-fr && nx build -c production-en"
   },
   "nx": {
     "includedScripts": []
@@ -21,6 +22,7 @@
     "@angular/compiler": "22.3.0",
     "@angular/core": "22.3.0",
     "@angular/forms": "22.3.0",
+    "@angular/localize": "22.3.0",
     "@angular/material": "22.3.0",
     "@angular/platform-browser": "22.3.0",
     "@angular/platform-browser-dynamic": "22.3.0",

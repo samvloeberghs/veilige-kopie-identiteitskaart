@@ -1,12 +1,13 @@
 <mat-toolbar color="primary" class="toolbar">
     <div class="toolbar__left">
-        <button mat-icon-button (click)="sideNav.toggle()" aria-label="Open side navigation">
+        <button mat-icon-button (click)="sideNav.toggle()" aria-label="Navigatie openen"
+                i18n-aria-label="@@app.nav.open">
             <mat-icon>menu</mat-icon>
         </button>
-        <h1 class="toolbar__title">Veilige Kopie ID Kaart</h1>
+        <h1 class="toolbar__title" i18n="@@app.toolbar.title">Veilige Kopie ID-kaart</h1>
     </div>
-    <a routerLink="/kopie-maken" matRipple>
-        <img src="assets/icons/icon_dark.svg" alt="Logo" class="toolbar__logo">
+    <a [routerLink]="paths.makeCopy" matRipple>
+        <img src="assets/icons/icon_dark.svg" alt="Logo" i18n-alt="@@app.logo.alt" class="toolbar__logo">
     </a>
 </mat-toolbar>
 
@@ -14,37 +15,49 @@
                        [style.height]="'calc(100%  - ' + (mobileQuery.matches ? 56 : 64)+'px)'">
     <mat-sidenav #sideNav mode="over" [fixedInViewport]="true" [fixedTopGap]="mobileQuery.matches ? 56 : 64"
                  class="sidenav">
-        <mat-nav-list class="sidenav__nav-list">
-            <a mat-list-item routerLink="/" class="center-flex" routerLinkActive="sidenav__nav-list-item--active"
-               [routerLinkActiveOptions]="{exact: true}"
-               ariaCurrentWhenActive="page">
-                <mat-icon aria-hidden="true" fontIcon="home" class="sidenav__list-item-icon"></mat-icon>
-                Startpagina
-            </a>
-            <a mat-list-item routerLink="/kopie-maken" class="center-flex"
-               routerLinkActive="sidenav__nav-list-item--active"
-               [routerLinkActiveOptions]="{exact: true}"
-               ariaCurrentWhenActive="page">
-                <mat-icon aria-hidden="true" fontIcon="document_scanner" class="sidenav__list-item-icon"></mat-icon>
-                Kopie maken van ID kaart
-            </a>
-            <a mat-list-item routerLink="/over-deze-applicatie" class="center-flex"
-               routerLinkActive="sidenav__nav-list-item--active"
-               [routerLinkActiveOptions]="{exact: true}"
-               ariaCurrentWhenActive="page">
-                <mat-icon aria-hidden="true" fontIcon="info" class="sidenav__list-item-icon"></mat-icon>
-                Over deze applicatie
-            </a>
-            <a mat-list-item routerLink="/disclaimer-privacy-policy" class="center-flex"
-               routerLinkActive="sidenav__nav-list-item--active"
-               [routerLinkActiveOptions]="{exact: true}"
-               ariaCurrentWhenActive="page">
-                <mat-icon aria-hidden="true" fontIcon="shield_with_heart" class="sidenav__list-item-icon"></mat-icon>
-                Disclaimer & Privacy Policy
-            </a>
-        </mat-nav-list>
-        <div class="sidenav__version">
-            Version: <strong>{{currentVersionSignal()}}</strong>
+        <div class="sidenav__content">
+            <mat-nav-list class="sidenav__nav-list">
+                <a mat-list-item [routerLink]="paths.home" class="center-flex" routerLinkActive="sidenav__nav-list-item--active"
+                   [routerLinkActiveOptions]="{exact: true}"
+                   ariaCurrentWhenActive="page">
+                    <mat-icon aria-hidden="true" fontIcon="home" class="sidenav__list-item-icon"></mat-icon>
+                    <ng-container i18n="@@app.nav.home">Startpagina</ng-container>
+                </a>
+                <a mat-list-item [routerLink]="paths.makeCopy" class="center-flex"
+                   routerLinkActive="sidenav__nav-list-item--active"
+                   [routerLinkActiveOptions]="{exact: true}"
+                   ariaCurrentWhenActive="page">
+                    <mat-icon aria-hidden="true" fontIcon="document_scanner" class="sidenav__list-item-icon"></mat-icon>
+                    <ng-container i18n="@@app.nav.makeCopy">Kopie maken van ID-kaart</ng-container>
+                </a>
+                <a mat-list-item [routerLink]="paths.about" class="center-flex"
+                   routerLinkActive="sidenav__nav-list-item--active"
+                   [routerLinkActiveOptions]="{exact: true}"
+                   ariaCurrentWhenActive="page">
+                    <mat-icon aria-hidden="true" fontIcon="info" class="sidenav__list-item-icon"></mat-icon>
+                    <ng-container i18n="@@app.nav.about">Over deze applicatie</ng-container>
+                </a>
+                <a mat-list-item [routerLink]="paths.disclaimer" class="center-flex"
+                   routerLinkActive="sidenav__nav-list-item--active"
+                   [routerLinkActiveOptions]="{exact: true}"
+                   ariaCurrentWhenActive="page">
+                    <mat-icon aria-hidden="true" fontIcon="shield_with_heart" class="sidenav__list-item-icon"></mat-icon>
+                    <ng-container i18n="@@app.nav.disclaimer">Disclaimer & Privacy Policy</ng-container>
+                </a>
+            </mat-nav-list>
+            <mat-nav-list class="sidenav__nav-list sidenav__languages" aria-label="Taal / Langue / Language">
+                @for (link of languageLinks(); track link.lang) {
+                    <a mat-list-item [href]="link.url" class="center-flex" [attr.hreflang]="link.lang" [attr.lang]="link.lang"
+                       [class.sidenav__nav-list-item--active]="link.current"
+                       [attr.aria-current]="link.current ? 'page' : null">
+                        <mat-icon aria-hidden="true" fontIcon="language" class="sidenav__list-item-icon"></mat-icon>
+                        {{ languageNames[link.lang] }}
+                    </a>
+                }
+            </mat-nav-list>
+            <div class="sidenav__version" i18n="@@app.version">
+                Versie: <strong>{{currentVersionSignal()}}</strong>
+            </div>
         </div>
     </mat-sidenav>
 
@@ -52,10 +65,11 @@
         <main>
             <router-outlet></router-outlet>
         </main>
-        <footer>
-            <a class="link" routerLink="/over-deze-applicatie">Over deze applicatie</a>
+        <footer #footer>
+            <vki-language-selector/>
+            <a class="link" [routerLink]="paths.about" i18n="@@app.nav.about">Over deze applicatie</a>
             |
-            <a class="link" routerLink="/disclaimer-privacy-policy">Disclaimer & privacy policy</a>
+            <a class="link" [routerLink]="paths.disclaimer" i18n="@@app.footer.disclaimer">Disclaimer & privacy policy</a>
         </footer>
 
     </mat-sidenav-content>

@@ -1,5 +1,20 @@
 {
   "projects": {
     "default": "veilige-kopie-identiteitskaart"
+  },
+  "targets": {
+    "veilige-kopie-identiteitskaart": {
+      "hosting": {
+        "nl": [
+          "veilige-kopie-identiteitskaart"
+        ],
+        "fr": [
+          "veilige-kopie-identiteitskaart-fr"
+        ],
+        "en": [
+          "veilige-kopie-identiteitskaart-en"
+        ]
+      }
+    }
   }
 }

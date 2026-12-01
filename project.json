@@ -6,30 +6,62 @@
   "prefix": "vki",
   "sourceRoot": "./src",
   "tags": [],
+  "i18n": {
+    "sourceLocale": {
+      "code": "nl-BE",
+      "subPath": ""
+    },
+    "locales": {
+      "fr-BE": {
+        "translation": "src/locale/messages.fr.xlf",
+        "subPath": ""
+      },
+      "en-BE": {
+        "translation": "src/locale/messages.en.xlf",
+        "subPath": ""
+      }
+    }
+  },
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/veilige-kopie-identiteitskaart",
+        "outputPath": "dist/sites/nl",
         "index": "./src/index.html",
         "browser": "./src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [
+          "zone.js",
+          "@angular/localize/init"
+        ],
         "tsConfig": "./tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": [
           "./src/favicon.ico",
           "./src/assets",
-          "./src/manifest.webmanifest"
+          {
+            "glob": "manifest.webmanifest",
+            "input": "./src/manifests/nl",
+            "output": "/"
+          }
         ],
-        "styles": ["./src/theme.scss", "./src/styles.scss"],
+        "styles": [
+          "./src/theme.scss",
+          "./src/styles.scss"
+        ],
         "scripts": [],
         "server": "src/main.server.ts",
         "prerender": true,
         "ssr": {
           "entry": "server.ts"
-        }
+        },
+        "localize": [
+          "nl-BE"
+        ],
+        "i18nMissingTranslation": "error"
       },
       "configurations": {
         "production": {
@@ -48,10 +80,104 @@
           "outputHashing": "all",
           "serviceWorker": "ngsw-config.json"
         },
+        "production-fr": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "outputHashing": "all",
+          "serviceWorker": "ngsw-config.json",
+          "outputPath": "dist/sites/fr",
+          "localize": [
+            "fr-BE"
+          ],
+          "assets": [
+            "./src/favicon.ico",
+            "./src/assets",
+            {
+              "glob": "manifest.webmanifest",
+              "input": "./src/manifests/fr",
+              "output": "/"
+            }
+          ]
+        },
+        "production-en": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "outputHashing": "all",
+          "serviceWorker": "ngsw-config.json",
+          "outputPath": "dist/sites/en",
+          "localize": [
+            "en-BE"
+          ],
+          "assets": [
+            "./src/favicon.ico",
+            "./src/assets",
+            {
+              "glob": "manifest.webmanifest",
+              "input": "./src/manifests/en",
+              "output": "/"
+            }
+          ]
+        },
         "development": {
           "optimization": false,
           "extractLicenses": false,
           "sourceMap": true
+        },
+        "development-fr": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "outputPath": "dist/sites/fr",
+          "localize": [
+            "fr-BE"
+          ],
+          "assets": [
+            "./src/favicon.ico",
+            "./src/assets",
+            {
+              "glob": "manifest.webmanifest",
+              "input": "./src/manifests/fr",
+              "output": "/"
+            }
+          ]
+        },
+        "development-en": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "outputPath": "dist/sites/en",
+          "localize": [
+            "en-BE"
+          ],
+          "assets": [
+            "./src/favicon.ico",
+            "./src/assets",
+            {
+              "glob": "manifest.webmanifest",
+              "input": "./src/manifests/en",
+              "output": "/"
+            }
+          ]
         }
       }
     },
@@ -68,13 +194,21 @@
         },
         "development": {
           "buildTarget": "veilige-kopie-identiteitskaart:build:development"
+        },
+        "development-fr": {
+          "buildTarget": "veilige-kopie-identiteitskaart:build:development-fr"
+        },
+        "development-en": {
+          "buildTarget": "veilige-kopie-identiteitskaart:build:development-en"
         }
       }
     },
     "extract-i18n": {
       "executor": "@angular/build:extract-i18n",
       "options": {
-        "buildTarget": "veilige-kopie-identiteitskaart:build"
+        "buildTarget": "veilige-kopie-identiteitskaart:build",
+        "outputPath": "src/locale",
+        "format": "xlf"
       }
     },
     "test": {

@@ -1,4 +1,4 @@
-import { afterNextRender, Component, inject, OnDestroy, ViewChild, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
+import { afterNextRender, Component, inject, OnDestroy, ViewChild, DOCUMENT, ChangeDetectionStrategy, LOCALE_ID } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -73,6 +73,7 @@ export default class MakeCopyComponent implements OnDestroy {
     readonly #matSnackBar = inject(MatSnackBar);
     readonly #activatedRoute = inject(ActivatedRoute);
     readonly #imageHandlingService = inject(ImageHandlingService);
+    readonly #localeId = inject(LOCALE_ID);
 
     readonly now = new Date();
     #requestedStepIndex?: number;
@@ -122,7 +123,7 @@ export default class MakeCopyComponent implements OnDestroy {
             if ((this.reasonNgModel.control as FormControl).invalid) {
                 (this.reasonNgModel.control as FormControl).markAsTouched();
                 this.#document.getElementById('reason')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                this.#matSnackBar.open('Reden ontbreekt', 'Sluit', {
+                this.#matSnackBar.open($localize`:@@makeCopy.reasonMissing:Reden ontbreekt`, $localize`:@@common.close:Sluit`, {
                     duration: 10000,
                 });
             } else {
@@ -144,8 +145,10 @@ export default class MakeCopyComponent implements OnDestroy {
         }
 
         const video = this.#document.getElementById(`video-${ side }`) as HTMLVideoElement;
-        const sideText = side === 'back' ? 'Achterkant' : 'Voorkant';
-        const fullReason = `(${ this.now.toLocaleDateString() } - ${ sideText }) - Reden kopie: ${ this.reason }`;
+        const sideText = side === 'back'
+            ? $localize`:@@makeCopy.side.back:Achterkant`
+            : $localize`:@@makeCopy.side.front:Voorkant`;
+        const fullReason = this.#describeCopy(sideText);
 
         this.state[side].photoUrl = this.#imageHandlingService.renderCopy({
             source: video,
@@ -178,8 +181,14 @@ export default class MakeCopyComponent implements OnDestroy {
         ctx.drawImage(back, 0, front.naturalHeight, width, backHeight);
 
         const fileName = `${ (new Date()).toISOString() }.jpg`;
-        const description = `(${ this.now.toLocaleDateString() } - Voorkant en achterkant) - Reden kopie: ${ this.reason }`;
+        const description = this.#describeCopy($localize`:@@makeCopy.side.both:Voorkant en achterkant`);
         void this.#saveFile(this.#imageHandlingService.toJpegWithExif(canvas, description), fileName);
+    }
+
+    /** Text printed in the banner below the copy and stored in its EXIF description. */
+    #describeCopy(sideText: string): string {
+        const date = this.now.toLocaleDateString(this.#localeId);
+        return $localize`:@@makeCopy.copyDescription:(${ date }:date: - ${ sideText }:side:) - Reden kopie: ${ this.reason }:reason:`;
     }
 
     #showPreview(side: 'front' | 'back'): void {
@@ -207,7 +216,7 @@ export default class MakeCopyComponent implements OnDestroy {
                 })
                 .catch(() => {
                     this.state[side].showScanPreview = false;
-                    this.#matSnackBar.open('Camera niet beschikbaar of geen toestemming gegeven', 'Sluit', {
+                    this.#matSnackBar.open($localize`:@@makeCopy.cameraUnavailable:Camera niet beschikbaar of geen toestemming gegeven`, $localize`:@@common.close:Sluit`, {
                         duration: 10000,
                     });
                 });

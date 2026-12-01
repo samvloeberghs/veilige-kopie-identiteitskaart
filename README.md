@@ -10,6 +10,22 @@
 To start the development server run `nx serve veilige-kopie-identiteitskaart`. Open your browser and navigate to http://localhost:4200/. Happy coding!
 
 
+## Languages
+
+The app is built once per language; each build is deployed to its own domain and Firebase Hosting site:
+
+| Language | Domain | Build | Serve locally |
+| --- | --- | --- | --- |
+| nl (source) | veilige-kopie-identiteitskaart.be | `nx build -c production` | `nx serve` |
+| fr | copie-securisee-carte-identite.be | `nx build -c production-fr` | `nx serve -c development-fr` |
+| en | secure-copy-of-id.be | `nx build -c production-en` | `nx serve -c development-en` |
+
+`pnpm run build:sites` builds all three into `dist/sites/<lang>`.
+
+- Dutch text lives in the templates (marked with `i18n="@@id"`) and in `$localize` strings in code.
+- After changing or adding text, run `nx extract-i18n` and add the new ids to `src/locale/messages.fr.xlf` and `messages.en.xlf`.
+- Page slugs and domains per language are in `src/i18n/sites.ts`; the language selector and `hreflang` links are derived from them.
+
 ## Generate code
 
 If you happen to use Nx plugins, you can leverage code generators that might come with it.

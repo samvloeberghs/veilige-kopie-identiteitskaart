@@ -1,6 +1,7 @@
 {
-  "name": "Veilige Kopie Identiteitskaart",
-  "short_name": "Veilige Kopie ID Kaart",
+  "name": "Copie Sécurisée Carte d'Identité",
+  "short_name": "Copie Sécurisée ID",
+  "lang": "fr",
   "theme_color": "#3f51b5",
   "background_color": "#ffffff",
   "display": "standalone",
