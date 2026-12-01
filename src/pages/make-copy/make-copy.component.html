@@ -40,7 +40,7 @@
     <div class="alert alert--info make-copy__alert">
       <mat-icon class="alert__icon">info</mat-icon>
       <p class="alert__description" i18n="@@common.dataSafe">
-        <strong>Uw gegevens zijn veilig</strong>: er worden geen cookies gebruikt en al uw data wordt lokaal
+        <strong>Je gegevens zijn veilig</strong>: er worden geen cookies gebruikt en al je data wordt lokaal
         verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server.
       </p>
     </div>
@@ -62,7 +62,7 @@
             <button type="button" class="placeholder" (click)="handleScan('front', 'preview')"
               >
               <mat-icon class="placeholder__icon" color="accent">document_scanner</mat-icon>
-              <span class="placeholder__text" i18n="@@makeCopy.front.placeholder">Klik / duw hier om de voorkant van uw identiteitskaart (of ander document) te scannen</span>
+              <span class="placeholder__text" i18n="@@makeCopy.front.placeholder">Klik / duw hier om de voorkant van je identiteitskaart (of ander document) te scannen</span>
             </button>
           }
           @if (state.front.showScanPreview) {
@@ -132,7 +132,7 @@
             <button type="button" class="placeholder" (click)="handleScan('back', 'preview')"
               >
               <mat-icon class="placeholder__icon" color="accent">document_scanner</mat-icon>
-              <span class="placeholder__text" i18n="@@makeCopy.back.placeholder">Klik / duw hier om de achterkant van uw identiteitskaart (of ander document) te scannen</span>
+              <span class="placeholder__text" i18n="@@makeCopy.back.placeholder">Klik / duw hier om de achterkant van je identiteitskaart (of ander document) te scannen</span>
             </button>
           }
           @if (state.back.showScanPreview) {

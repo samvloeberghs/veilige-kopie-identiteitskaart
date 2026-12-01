@@ -12,7 +12,7 @@ export const appRoutes: Route[] = [
             page: 'home',
             seo: {
                 title: $localize`:@@route.home.seoTitle:Veilige Kopie Identiteitskaart`,
-                description: $localize`:@@route.home.description:Gebruik onze tool voor het aanmaken van een kopie van uw identiteitskaart, of ander waardevol document, door het toevoegen van een watermerk en/of uitwissen van gevoelige of onnodig te delen informatie.`,
+                description: $localize`:@@route.home.description:Gebruik onze tool voor het aanmaken van een kopie van je identiteitskaart, of ander waardevol document, door het toevoegen van een watermerk en/of uitwissen van gevoelige of onnodig te delen informatie.`,
                 shareImg: SHARE_IMG,
             } as SeoRouteData
         },
@@ -38,7 +38,7 @@ export const appRoutes: Route[] = [
             page: 'makeCopy',
             seo: {
                 title: $localize`:@@route.makeCopy.seoTitle:Kopie maken - Veilige Kopie Identiteitskaart`,
-                description: $localize`:@@route.makeCopy.description:Uw gegevens zijn veilig. Er worden geen cookies gebruikt en al uw data wordt lokaal verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server.`,
+                description: $localize`:@@route.makeCopy.description:Je gegevens zijn veilig. Er worden geen cookies gebruikt en al je data wordt lokaal verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server.`,
                 shareImg: SHARE_IMG,
             } as SeoRouteData
         },

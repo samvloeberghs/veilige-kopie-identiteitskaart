@@ -119,7 +119,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="route.home.description" datatype="html">
-        <source>Gebruik onze tool voor het aanmaken van een kopie van uw identiteitskaart, of ander waardevol document, door het toevoegen van een watermerk en/of uitwissen van gevoelige of onnodig te delen informatie.</source>
+        <source>Gebruik onze tool voor het aanmaken van een kopie van je identiteitskaart, of ander waardevol document, door het toevoegen van een watermerk en/of uitwissen van gevoelige of onnodig te delen informatie.</source>
         <target state="translated">Utilisez notre outil pour créer une copie de votre carte d'identité, ou de tout autre document précieux, en y ajoutant un filigrane et/ou en masquant les informations sensibles ou inutiles à partager.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
@@ -167,7 +167,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="route.makeCopy.description" datatype="html">
-        <source>Uw gegevens zijn veilig. Er worden geen cookies gebruikt en al uw data wordt lokaal verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server.</source>
+        <source>Je gegevens zijn veilig. Er worden geen cookies gebruikt en al je data wordt lokaal verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server.</source>
         <target state="translated">Vos données sont en sécurité. Aucun cookie n'est utilisé et toutes vos données sont traitées localement dans l'application, rien n'est donc envoyé à un serveur.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
@@ -307,7 +307,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="disclaimer.privacy.text" datatype="html">
-        <source> Er worden geen cookies gebruikt en al uw data wordt lokaal verwerkt in de applicatie. Er worden geen gegevens verstuurd over het internet naar een externe server. </source>
+        <source> Er worden geen cookies gebruikt en al je data wordt lokaal verwerkt in de applicatie. Er worden geen gegevens verstuurd over het internet naar een externe server. </source>
         <target state="translated">Aucun cookie n'est utilisé et toutes vos données sont traitées localement dans l'application. Aucune donnée n'est envoyée via internet vers un serveur externe.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
@@ -339,7 +339,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="disclaimer.tips.limitTime" datatype="html">
-        <source>Beperk de beschikbaarheid van uw document in de tijd door bijvoorbeeld tijdelijke / eenmalige toegang te geven via een <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://support.1password.com/share-items/&quot; target=&quot;_blank&quot; class=&quot;link&quot;&gt;"/>deelservice zoals deze van 1Password<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
+        <source>Beperk de beschikbaarheid van je document in de tijd door bijvoorbeeld tijdelijke / eenmalige toegang te geven via een <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://support.1password.com/share-items/&quot; target=&quot;_blank&quot; class=&quot;link&quot;&gt;"/>deelservice zoals deze van 1Password<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
         <target state="translated">Limitez la disponibilité de votre document dans le temps, par exemple en donnant un accès temporaire / unique via un <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://support.1password.com/share-items/&quot; target=&quot;_blank&quot; class=&quot;link&quot;&gt;"/>service de partage comme celui de 1Password<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
@@ -356,7 +356,7 @@
       </trans-unit>
       <trans-unit id="disclaimer.contact.text" datatype="html">
         <source> Deze applicatie wordt ontwikkeld door <x id="START_LINK" ctype="x-a" equiv-text="&lt;a class=&quot;link&quot; href=&quot;https://samvloeberghs.be&quot; target=&quot;_blank&quot;
-                                                 rel=&quot;noopener&quot;&gt;"/>Sam Vloeberghs<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. Bij vragen gelieve contact op te nemen via de kanalen ter uwer beschikking op de website van Sam Vloeberghs. De volledige broncode van deze applicatie is beschikbaar ter inzage op <x id="START_LINK_1" equiv-text="&lt;a
+                                                 rel=&quot;noopener&quot;&gt;"/>Sam Vloeberghs<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. Heb je vragen? Neem dan contact op via de kanalen op de website van Sam Vloeberghs. De volledige broncode van deze applicatie is beschikbaar ter inzage op <x id="START_LINK_1" equiv-text="&lt;a
             href=&quot;https://github.com/samvloeberghs/veilige-kopie-identiteitskaart&quot; class=&quot;link&quot;
             target=&quot;_blank&quot;
             rel=&quot;noopener&quot;&gt;"/>GitHub<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>. </source>
@@ -367,7 +367,7 @@
             rel=&quot;noopener&quot;&gt;"/>GitHub<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
-          <context context-type="linenumber">34,44</context>
+          <context context-type="linenumber">34,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="disclaimer.software.title" datatype="html">
@@ -375,7 +375,7 @@
         <target state="translated">Logiciels utilisés</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
-          <context context-type="linenumber">44,46</context>
+          <context context-type="linenumber">43,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="disclaimer.software.text" datatype="html">
@@ -383,7 +383,7 @@
         <target state="translated">Cette application utilise les logiciels suivants :</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
-          <context context-type="linenumber">47,50</context>
+          <context context-type="linenumber">46,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="disclaimer.software.angularRelated" datatype="html">
@@ -391,7 +391,7 @@
         <target state="translated">&amp; technologies associées</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/disclaimer-privacy-policy/disclaimer-privacy-policy.component.html</context>
-          <context context-type="linenumber">51,53</context>
+          <context context-type="linenumber">50,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.title" datatype="html">
@@ -427,7 +427,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="common.dataSafe" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Uw gegevens zijn veilig<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>: er worden geen cookies gebruikt en al uw data wordt lokaal verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Je gegevens zijn veilig<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>: er worden geen cookies gebruikt en al je data wordt lokaal verwerkt in de applicatie waardoor er niets wordt verstuurd naar een server. </source>
         <target state="translated"><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Vos données sont en sécurité<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> : aucun cookie n'est utilisé et toutes vos données sont traitées localement dans l'application, rien n'est donc envoyé à un serveur.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/home/home.component.html</context>
@@ -587,7 +587,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.front.placeholder" datatype="html">
-        <source>Klik / duw hier om de voorkant van uw identiteitskaart (of ander document) te scannen</source>
+        <source>Klik / duw hier om de voorkant van je identiteitskaart (of ander document) te scannen</source>
         <target state="translated">Cliquez / appuyez ici pour scanner le recto de votre carte d'identité (ou d'un autre document)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
@@ -663,7 +663,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="makeCopy.back.placeholder" datatype="html">
-        <source>Klik / duw hier om de achterkant van uw identiteitskaart (of ander document) te scannen</source>
+        <source>Klik / duw hier om de achterkant van je identiteitskaart (of ander document) te scannen</source>
         <target state="translated">Cliquez / appuyez ici pour scanner le verso de votre carte d'identité (ou d'un autre document)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/pages/make-copy/make-copy.component.html</context>
