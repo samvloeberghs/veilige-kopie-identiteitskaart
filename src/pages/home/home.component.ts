@@ -1,4 +1,4 @@
-import { NgIf } from '@angular/common';
+
 import { AfterViewChecked, AfterViewInit, Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,13 +10,12 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'vki-home',
     imports: [
-        MatFormFieldModule,
-        MatInputModule,
-        MatButtonModule,
-        MatIconModule,
-        NgIf,
-        FormsModule
-    ],
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    FormsModule
+],
     templateUrl: './home.component.html',
     styleUrl: './home.component.scss'
 })

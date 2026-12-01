@@ -1,6 +1,6 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, DOCUMENT } from '@angular/core';
 import { wrapText } from 'wraptext.js';
-import { DOCUMENT } from '@angular/common';
+
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const piexifjs = require('./piexif.js');

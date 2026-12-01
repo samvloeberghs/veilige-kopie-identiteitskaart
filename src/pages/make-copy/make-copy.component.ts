@@ -1,8 +1,8 @@
-import { AfterViewInit, Component, inject, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnDestroy, ViewChild, DOCUMENT } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { DOCUMENT, NgIf } from '@angular/common';
+
 import { FormControl, FormsModule, NgModel } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -37,17 +37,16 @@ interface State {
 @Component({
     selector: 'vki-make-copy',
     imports: [
-        MatButtonModule,
-        MatDividerModule,
-        MatIconModule,
-        NgIf,
-        FormsModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatStepperModule,
-        MatMenuModule,
-        MatProgressSpinnerModule,
-    ],
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatStepperModule,
+    MatMenuModule,
+    MatProgressSpinnerModule
+],
     providers: [
         {
             provide: STEPPER_GLOBAL_OPTIONS,
