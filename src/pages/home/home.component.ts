@@ -1,5 +1,13 @@
-import { NgIf } from '@angular/common';
-import { AfterViewChecked, AfterViewInit, Component, ElementRef, inject, ViewChild } from '@angular/core';
+import {
+    afterNextRender,
+    ChangeDetectionStrategy,
+    Component,
+    DestroyRef,
+    ElementRef,
+    inject,
+    signal,
+    viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -8,29 +16,37 @@ import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'vki-home',
-  standalone: true,
+    selector: 'vki-home',
     imports: [
-        MatFormFieldModule,
-        MatInputModule,
-        MatButtonModule,
-        MatIconModule,
-        NgIf,
-        FormsModule
-    ],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    FormsModule
+],
+    templateUrl: './home.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './home.component.scss'
 })
-export default class HomeComponent implements AfterViewChecked {
-    @ViewChild('reasonForm')
-    private readonly reasonForm!: ElementRef<HTMLFormElement>;
+export default class HomeComponent {
+    private readonly reasonForm = viewChild.required<ElementRef<HTMLFormElement>>('reasonForm');
 
     reason = '';
-    paddingBottom = 0;
+    // Space reserved at the bottom so content is not hidden behind the fixed reason form.
+    // Measured in the browser only: the form has no layout during SSR.
+    readonly paddingBottom = signal(0);
     readonly #router = inject(Router);
 
-    ngAfterViewChecked() {
-        this.paddingBottom = this.reasonForm.nativeElement.offsetHeight + 16;
+    constructor() {
+        const destroyRef = inject(DestroyRef);
+        afterNextRender(() => {
+            const form = this.reasonForm().nativeElement;
+            const update = () => this.paddingBottom.set(form.offsetHeight + 16);
+            update();
+            const observer = new ResizeObserver(update);
+            observer.observe(form);
+            destroyRef.onDestroy(() => observer.disconnect());
+        });
     }
 
     handleSubmit(event: Event) {

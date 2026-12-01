@@ -9,7 +9,7 @@ export const URL_TOKEN = new InjectionToken<typeof URL>('URL', {
     factory: () => URL,
 });
 
-// eslint-disable-next-line @typescript-eslint/ban-types,@typescript-eslint/no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-wrapper-object-types,@typescript-eslint/no-explicit-any
 export function windowFactory(platformId: Object): Window | any | Object {
     if (isPlatformBrowser(platformId) && window) {
         return window;

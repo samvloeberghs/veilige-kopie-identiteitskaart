@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, effect, inject, OnDestroy, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, effect, inject, OnDestroy, ViewChild, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MediaMatcher } from '@angular/cdk/layout';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
-import { DOCUMENT, NgIf } from '@angular/common';
+
 import { filter } from 'rxjs';
 import { UpdateService } from '../services/update.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -15,11 +15,11 @@ import { RouteHelper } from '../services/route-helper.service';
 import { MatRippleModule } from '@angular/material/core';
 
 @Component({
-    standalone: true,
-    imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule, MatIconModule, MatSidenavModule, MatListModule, NgIf, MatRippleModule],
+    imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule, MatIconModule, MatSidenavModule, MatListModule, MatRippleModule],
     selector: 'vki-root',
     templateUrl: './app.component.html',
-    styleUrl: './app.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnDestroy {
     readonly #changeDetectorRef = inject(ChangeDetectorRef);

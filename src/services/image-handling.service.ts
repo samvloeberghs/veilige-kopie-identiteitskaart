@@ -1,6 +1,6 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, DOCUMENT } from '@angular/core';
 import { wrapText } from 'wraptext.js';
-import { DOCUMENT } from '@angular/common';
+
 
 const piexifjs = require('./piexif.js');
 
@@ -83,12 +83,12 @@ export class ImageHandlingService {
             return 'rgba(' + (parseInt(match[1], 16)) + ',' + (parseInt(match[2], 16)) + ',' + (parseInt(match[3], 16)) + ',' + this.#options.alpha + ')';
         }
 
-        let i, j, k, l, margin, ref, ref1, ref2, step, textSize, width, x, y;
+        let i, j, k, l, ref, ref1, ref2;
 
         if (this.#canvas == null) {
             return;
         }
-        textSize = this.#options.fontSize * Math.max(15, (Math.min(this.#canvas.width, this.#canvas.height)) / 25);
+        const textSize = this.#options.fontSize * Math.max(15, (Math.min(this.#canvas.width, this.#canvas.height)) / 25);
 
         if (this.#textContext != null) {
             redraw();
@@ -118,17 +118,17 @@ export class ImageHandlingService {
         this.#textContext.shadowOffsetY = 1;
         this.#textContext.shadowBlur = 1;
         this.#textContext.shadowColor = 'rgba(0, 0, 0, 0.6)';
-        width = (this.#textContext.measureText(this.#options.text)).width;
-        step = Math.sqrt((Math.pow(this.#canvas.width, 2)) + (Math.pow(this.#canvas.height, 2)));
-        margin = (this.#textContext.measureText('px')).width;
-        x = Math.ceil(step / (width + margin));
-        y = Math.ceil((step / (this.#options.gap * textSize)) / 2);
+        const width = (this.#textContext.measureText(this.#options.text)).width;
+        const step = Math.sqrt((Math.pow(this.#canvas.width, 2)) + (Math.pow(this.#canvas.height, 2)));
+        const margin = (this.#textContext.measureText('px')).width;
+        const x = Math.ceil(step / (width + margin));
+        const y = Math.ceil((step / (this.#options.gap * textSize)) / 2);
         for (i = k = 0, ref = x; (0 <= ref ? k <= ref : k >= ref); i = 0 <= ref ? ++k : --k) {
             for (j = l = ref1 = -y, ref2 = y; (ref1 <= ref2 ? l <= ref2 : l >= ref2); j = ref1 <= ref2 ? ++l : --l) {
                 this.#textContext.fillText(this.#options.text, (width + margin) * i, this.#options.gap * textSize * j);
             }
         }
-    };
+    }
 
     #insertExifData(jpegData: string, reason: string): string {
         const zeroth: any = {};

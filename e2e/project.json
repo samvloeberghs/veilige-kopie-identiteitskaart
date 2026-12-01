@@ -3,21 +3,10 @@
   "$schema": "../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "sourceRoot": "e2e/src",
+  "implicitDependencies": ["veilige-kopie-identiteitskaart"],
   "targets": {
     "e2e": {
-      "executor": "@nx/playwright:playwright",
-      "outputs": ["{workspaceRoot}/dist/.playwright/e2e"],
-      "options": {
-        "config": "e2e/playwright.config.ts"
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"],
-      "options": {
-        "lintFilePatterns": ["e2e/**/*.{js,ts}"]
-      }
+      "outputs": ["{workspaceRoot}/dist/.playwright/e2e"]
     }
-  },
-  "implicitDependencies": ["veilige-kopie-identiteitskaart"]
+  }
 }
