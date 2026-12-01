@@ -775,8 +775,8 @@
         <target state="translated">Remove area</target>
       </trans-unit>
       <trans-unit id="redact.hint" datatype="html">
-        <source>Sleep over de kaart om een zone zwart te maken. Controleer altijd of de zwarte zones de juiste gegevens bedekken.</source>
-        <target state="translated">Drag across the card to black out an area. Always check that the black areas cover the right details.</target>
+        <source>Sleep over het document om een zone zwart te maken. Controleer altijd of de zwarte zones de juiste gegevens bedekken.</source>
+        <target state="translated">Drag across the document to black out an area. Always check that the black areas cover the right details.</target>
       </trans-unit>
       <trans-unit id="redact.presets" datatype="html">
         <source>Belgische eID:</source>
