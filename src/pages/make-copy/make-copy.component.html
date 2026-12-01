@@ -90,7 +90,7 @@
           }
           @if (state.front.showPhoto) {
             <div class="photo-container">
-              <img [src]="state.front.photoUrl" class="photo-container__photo">
+              <img [src]="state.front.photoUrl" alt="Foto voorkant identiteitskaart" class="photo-container__photo">
               <button type="button" mat-mini-fab color="warn" aria-label="Scan voorkant annuleren"
                 (click)="handleScan('front', 'cancel')"
                 class="photo-container__cancel">
@@ -163,7 +163,7 @@
           }
           @if (state.back.showPhoto) {
             <div class="photo-container">
-              <img [src]="state.back.photoUrl" class="photo-container__photo">
+              <img [src]="state.back.photoUrl" alt="Foto achterkant identiteitskaart" class="photo-container__photo">
               <button type="button" mat-mini-fab color="warn" aria-label="Scan achterkant annuleren"
                 (click)="handleScan('back', 'cancel')"
                 class="photo-container__cancel">

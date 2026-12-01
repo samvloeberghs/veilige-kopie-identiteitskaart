@@ -2,7 +2,6 @@ import { inject, Injectable, DOCUMENT } from '@angular/core';
 import { wrapText } from 'wraptext.js';
 
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const piexifjs = require('./piexif.js');
 
 // Inspiration: https://www.cssscript.com/demo/fill-image-diagonal-watermark/

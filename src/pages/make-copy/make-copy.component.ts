@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, inject, OnDestroy, ViewChild, DOCUMENT } from '@angular/core';
+import { AfterViewInit, Component, inject, OnDestroy, ViewChild, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -54,6 +54,7 @@ interface State {
         }
     ],
     templateUrl: './make-copy.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './make-copy.component.scss'
 })
 export default class MakeCopyComponent implements AfterViewInit, OnDestroy {
