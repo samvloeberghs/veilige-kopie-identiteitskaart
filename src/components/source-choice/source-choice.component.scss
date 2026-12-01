@@ -1,0 +1,61 @@
+@use '../../scss/variables' as *;
+
+:host {
+  display: block;
+  padding: $gridunit * 2;
+}
+
+.question {
+  margin: 0 0 $gridunit * 1.5;
+  font-weight: 500;
+  text-align: center;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $gridunit * 1.5;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gridunit * 0.5;
+  padding: $gridunit * 2 $gridunit;
+  border: 2px solid #ddd;
+  border-radius: $gridunit;
+  background: #fff;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+
+  &:focus-visible {
+    border-color: #3f51b5;
+    background: #e8eaf6;
+  }
+
+  // Touch screens keep :hover after a tap, which would look like a selection.
+  @media (hover: hover) {
+    &:hover {
+      border-color: #3f51b5;
+      background: #e8eaf6;
+    }
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+    color: #ff4081;
+  }
+
+  &__title {
+    font-weight: 500;
+  }
+
+  &__text {
+    font-size: 0.85em;
+    color: #555;
+  }
+}

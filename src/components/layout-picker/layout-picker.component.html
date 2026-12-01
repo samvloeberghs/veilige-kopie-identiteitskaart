@@ -1,0 +1,18 @@
+<div class="layouts" role="radiogroup" aria-labelledby="layout-title">
+  @for (layout of layouts; track layout.id) {
+    @let isSelected = selected() === layout.id;
+    <button type="button" role="radio" class="layout" [class.layout--selected]="isSelected"
+      [attr.aria-checked]="isSelected" (click)="selected.set(layout.id)">
+      <span class="layout__images">
+        <img [src]="layout.images.front" [alt]="frontAlt + ': ' + layout.label" loading="lazy" width="440" height="280">
+        <img [src]="layout.images.back" [alt]="backAlt + ': ' + layout.label" loading="lazy" width="440" height="280">
+      </span>
+      <span class="layout__label">
+        <mat-icon class="layout__check">{{ isSelected ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+        {{ layout.label }}
+      </span>
+      <span class="layout__description">{{ layout.description }}</span>
+    </button>
+  }
+</div>
+<p class="source" i18n="@@layout.source">Voorbeeldafbeeldingen van het <a class="link" [href]="ibzUrl" target="_blank" rel="noopener">Rijksregister (IBZ)</a>, waar je ook meer uitleg vindt over de verschillende modellen.</p>

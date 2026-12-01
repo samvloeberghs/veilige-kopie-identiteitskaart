@@ -1,0 +1,117 @@
+@use '../../scss/variables' as *;
+
+:host {
+  display: block;
+}
+
+.surface {
+  position: relative;
+  overflow: hidden;
+  border-radius: $gridunit;
+  line-height: 0;
+  cursor: crosshair;
+  // Dragging draws instead of scrolling the page.
+  touch-action: none;
+  user-select: none;
+
+  &__image {
+    width: 100%;
+    pointer-events: none;
+  }
+}
+
+.area {
+  position: absolute;
+  background: #000;
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  cursor: move;
+
+  &__remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font: 700 16px/24px sans-serif;
+    cursor: pointer;
+  }
+
+  &__resize {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, transparent 55%, #fff 55%);
+    cursor: nwse-resize;
+  }
+}
+
+.info {
+  margin-bottom: $gridunit;
+  padding: $gridunit;
+  border-radius: $gridunit * 0.5;
+  background: #e8eaf6;
+  font-size: 0.9em;
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: $gridunit * 0.5;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  &__icon {
+    flex: none;
+  }
+
+  &__fields-title {
+    margin-bottom: 0;
+  }
+
+  &__fields {
+    margin-top: 0;
+    padding-left: $gridunit * 2.5;
+  }
+}
+
+.controls {
+  padding: $gridunit;
+
+  &__hint {
+    margin: 0 0 $gridunit;
+    font-size: 0.9em;
+    color: #444;
+  }
+
+  &__presets,
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $gridunit * 0.5;
+  }
+
+  &__presets {
+    margin-bottom: $gridunit;
+  }
+
+  &__label {
+    font-size: 0.9em;
+  }
+
+  &__preset--active {
+    background: #000;
+    color: #fff;
+  }
+
+  &__confirm {
+    margin-left: auto;
+  }
+}

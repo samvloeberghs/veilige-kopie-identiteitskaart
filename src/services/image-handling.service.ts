@@ -1,5 +1,7 @@
 import { inject, Injectable, DOCUMENT } from '@angular/core';
 import { CardCrop } from './card-crop';
+import { dataUrlToBytes } from './data-url';
+import { Redaction, toPixelRect } from './redaction';
 import { SITE_ORIGIN } from '../i18n/sites';
 
 const piexifjs = require('./piexif.js');
@@ -15,7 +17,7 @@ const BANNER_FONT_SIZE = 15;
 const BANNER_LINE_HEIGHT = 20;
 const BANNER_PADDING = 16;
 const SITE_HOST = new URL(SITE_ORIGIN).host;
-const BANNER_CREDIT = $localize`:@@banner.credit:Kopie genomen via ${ SITE_HOST }:host:`;
+export const BANNER_CREDIT = $localize`:@@banner.credit:Kopie genomen via ${ SITE_HOST }:host:`;
 const BANNER_CREDIT_COLOR = '#555555';
 
 const WATERMARK_FONT_SCALE = 1.4;
@@ -24,11 +26,13 @@ const WATERMARK_LINE_GAP = 2;
 const WATERMARK_DARK = 'rgba(0, 0, 0, 0.18)';
 const WATERMARK_LIGHT = 'rgba(255, 255, 255, 0.32)';
 
-export interface CopyRenderOptions {
-    source: CanvasImageSource;
-    crop: CardCrop;
-    watermarkText: string;
-    descriptiveText: string;
+/** Opaque: the pixels underneath are replaced, not hidden. */
+const REDACTION_COLOR = '#000000';
+
+/** One captured side: the clean crop (never leaves memory) and the areas to black out. */
+export interface CardPart {
+    raw: HTMLCanvasElement;
+    redactions: readonly Redaction[];
 }
 
 // Inspiration: https://www.cssscript.com/demo/fill-image-diagonal-watermark/
@@ -36,32 +40,85 @@ export interface CopyRenderOptions {
 export class ImageHandlingService {
     readonly #document = inject(DOCUMENT);
 
-    /** Renders the cropped card with banner and watermark, returns a JPEG data URL with EXIF description. */
-    renderCopy({ source, crop, watermarkText, descriptiveText }: CopyRenderOptions): string {
-        const canvas = this.#document.createElement('canvas');
-        const context = canvas.getContext('2d') as CanvasRenderingContext2D;
-        const scale = crop.outWidth / BANNER_DESIGN_WIDTH;
+    /** Clean crop of the card, without redactions, banner or watermark: the source for every output. */
+    captureCrop(source: CanvasImageSource, crop: CardCrop): HTMLCanvasElement {
+        const { canvas, context } = this.#createCanvas(crop.outWidth, crop.outHeight);
+        context.drawImage(source, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, crop.outWidth, crop.outHeight);
+        return canvas;
+    }
 
+    /** The card with redactions and watermark, without banner: for the PDF, where the banner is real text. */
+    renderCard(part: CardPart, watermarkText: string): HTMLCanvasElement {
+        const { canvas, context } = this.#createCanvas(part.raw.width, part.raw.height);
+        this.#drawParts(context, [part], canvas.width);
+        this.#drawWatermark(context, canvas.width, canvas.height, watermarkText);
+        return canvas;
+    }
+
+    /**
+     * The cards stacked (scaled to the width of the first), the banner with the description below them and
+     * one watermark over everything. Redactions are painted first, so banner and watermark never reveal them.
+     */
+    renderCopy(parts: readonly CardPart[], watermarkText: string, descriptiveText: string): HTMLCanvasElement {
+        const width = parts[0].raw.width;
+        const cardsHeight = parts.reduce((height, { raw }) => height + this.#scaledHeight(raw, width), 0);
+        const scale = width / BANNER_DESIGN_WIDTH;
+
+        const { canvas, context } = this.#createCanvas(width, 1);
         context.font = this.#bannerFont(scale);
-        const bannerLines = this.#wrapLines(context, descriptiveText, crop.outWidth - 2 * BANNER_PADDING * scale);
+        const bannerLines = this.#wrapLines(context, descriptiveText, width - 2 * BANNER_PADDING * scale);
         // +1 line for the credit, which is drawn below the reason.
         const bannerHeight = Math.ceil(((bannerLines.length + 1) * BANNER_LINE_HEIGHT + BANNER_PADDING / 2) * scale);
 
-        canvas.width = crop.outWidth;
-        canvas.height = crop.outHeight + bannerHeight;
+        // Resizing resets the context state, so the smoothing settings are applied again.
+        canvas.height = cardsHeight + bannerHeight;
+        this.#configure(context);
 
-        context.imageSmoothingEnabled = true;
-        context.imageSmoothingQuality = 'high';
-        context.drawImage(source, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, crop.outWidth, crop.outHeight);
-
-        this.#drawBanner(context, bannerLines, crop.outWidth, crop.outHeight, bannerHeight, scale);
+        this.#drawParts(context, parts, width);
+        this.#drawBanner(context, bannerLines, width, cardsHeight, bannerHeight, scale);
         this.#drawWatermark(context, canvas.width, canvas.height, watermarkText);
-
-        return this.toJpegWithExif(canvas, descriptiveText);
+        return canvas;
     }
 
     toJpegWithExif(canvas: HTMLCanvasElement, description: string): string {
         return this.#insertExifData(canvas.toDataURL('image/jpeg', JPEG_QUALITY), description);
+    }
+
+    /** Plain JPEG bytes, for embedding in a PDF. */
+    toJpegBytes(canvas: HTMLCanvasElement): Uint8Array<ArrayBuffer> {
+        return dataUrlToBytes(canvas.toDataURL('image/jpeg', JPEG_QUALITY)).bytes;
+    }
+
+    #createCanvas(width: number, height: number): { canvas: HTMLCanvasElement; context: CanvasRenderingContext2D } {
+        const canvas = this.#document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d') as CanvasRenderingContext2D;
+        this.#configure(context);
+        return { canvas, context };
+    }
+
+    #configure(context: CanvasRenderingContext2D): void {
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = 'high';
+    }
+
+    #scaledHeight(raw: HTMLCanvasElement, width: number): number {
+        return Math.round(raw.height * width / raw.width);
+    }
+
+    #drawParts(context: CanvasRenderingContext2D, parts: readonly CardPart[], width: number): void {
+        let top = 0;
+        for (const { raw, redactions } of parts) {
+            const height = this.#scaledHeight(raw, width);
+            context.drawImage(raw, 0, top, width, height);
+            context.fillStyle = REDACTION_COLOR;
+            for (const redaction of redactions) {
+                const rect = toPixelRect(redaction, width, height);
+                context.fillRect(rect.x, top + rect.y, rect.width, rect.height);
+            }
+            top += height;
+        }
     }
 
     #bannerFont(scale: number): string {

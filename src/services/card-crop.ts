@@ -7,8 +7,8 @@ export const CARD_ASPECT = 16 / 10;
  */
 export const CARD_CROP_FRACTION = 1;
 
-/** Longest edge of a single copy. ~700 dpi for an ID card: every detail stays readable, files stay reasonable. */
-export const MAX_OUTPUT_WIDTH = 2400;
+/** Longest edge of a single copy. ~900 dpi for an ID card: every detail stays readable, files stay reasonable. */
+export const MAX_OUTPUT_WIDTH = 3000;
 
 export interface CardCrop {
     sx: number;
@@ -49,4 +49,115 @@ export function computeCardCrop(
         outWidth,
         outHeight: Math.round(outWidth / CARD_ASPECT),
     };
+}
+
+/**
+ * Maps the card crop visible in the video preview onto a still photo taken with the same camera.
+ * Cameras derive the video stream from the sensor as the centered, largest crop with the stream's aspect ratio
+ * (e.g. 16:9 out of a 4:3 sensor), so the preview area is located the same way inside the photo.
+ */
+export function computePhotoCardCrop(
+    videoWidth: number,
+    videoHeight: number,
+    photoWidth: number,
+    photoHeight: number,
+    cropFraction = CARD_CROP_FRACTION,
+    maxOutputWidth = MAX_OUTPUT_WIDTH,
+): CardCrop {
+    const videoCrop = computeCardCrop(videoWidth, videoHeight, cropFraction, Infinity);
+    const videoAspect = videoWidth / videoHeight;
+
+    let regionWidth = photoWidth;
+    let regionHeight = photoWidth / videoAspect;
+    if (regionHeight > photoHeight) {
+        regionHeight = photoHeight;
+        regionWidth = photoHeight * videoAspect;
+    }
+
+    const scale = regionWidth / videoWidth;
+    const sw = videoCrop.sw * scale;
+    const outWidth = Math.round(Math.min(sw, maxOutputWidth));
+
+    return {
+        sx: (photoWidth - regionWidth) / 2 + videoCrop.sx * scale,
+        sy: (photoHeight - regionHeight) / 2 + videoCrop.sy * scale,
+        sw,
+        sh: videoCrop.sh * scale,
+        outWidth,
+        outHeight: Math.round(outWidth / CARD_ASPECT),
+    };
+}
+
+/** A still is only usable when it is oriented like the preview (some devices return the photo unrotated). */
+export function hasSameOrientation(videoWidth: number, videoHeight: number, photoWidth: number, photoHeight: number): boolean {
+    return (videoWidth >= videoHeight) === (photoWidth >= photoHeight);
+}
+
+/** A CARD_ASPECT rectangle on a photo, in photo pixels: what the user frames when the photo was not taken in the app. */
+export interface CropRect {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+}
+
+export type CropCorner = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
+
+/** Default frame: centered, 80% of the largest card-shaped area, so the user sees where it ends. */
+export function initialCropRect(imageWidth: number, imageHeight: number, fraction = 0.8): CropRect {
+    let width = imageWidth;
+    if (width / CARD_ASPECT > imageHeight) {
+        width = imageHeight * CARD_ASPECT;
+    }
+    width *= fraction;
+    const height = width / CARD_ASPECT;
+    return { x: (imageWidth - width) / 2, y: (imageHeight - height) / 2, width, height };
+}
+
+/** Moves the frame by a delta in photo pixels, keeping it on the photo. */
+export function moveCropRect(rect: CropRect, dx: number, dy: number, imageWidth: number, imageHeight: number): CropRect {
+    return {
+        ...rect,
+        x: Math.min(Math.max(rect.x + dx, 0), imageWidth - rect.width),
+        y: Math.min(Math.max(rect.y + dy, 0), imageHeight - rect.height),
+    };
+}
+
+/**
+ * Drags one corner to `point` while the opposite corner stays put. Keeps CARD_ASPECT, stays on the photo
+ * and never gets narrower than `minWidth`.
+ */
+export function resizeCropRect(
+    rect: CropRect,
+    corner: CropCorner,
+    point: { x: number; y: number },
+    imageWidth: number,
+    imageHeight: number,
+    minWidth: number,
+): CropRect {
+    const right = corner === 'topRight' || corner === 'bottomRight';
+    const bottom = corner === 'bottomLeft' || corner === 'bottomRight';
+    const anchorX = right ? rect.x : rect.x + rect.width;
+    const anchorY = bottom ? rect.y : rect.y + rect.height;
+
+    // Follow whichever direction the pointer pulls furthest, expressed as a width.
+    const wanted = Math.max(Math.abs(point.x - anchorX), Math.abs(point.y - anchorY) * CARD_ASPECT);
+    const maxWidth = Math.min(
+        right ? imageWidth - anchorX : anchorX,
+        (bottom ? imageHeight - anchorY : anchorY) * CARD_ASPECT,
+    );
+    const width = Math.min(Math.max(wanted, Math.min(minWidth, maxWidth)), maxWidth);
+    const height = width / CARD_ASPECT;
+
+    return {
+        x: right ? anchorX : anchorX - width,
+        y: bottom ? anchorY : anchorY - height,
+        width,
+        height,
+    };
+}
+
+export function cropRectToCardCrop(rect: CropRect, maxOutputWidth = MAX_OUTPUT_WIDTH): CardCrop {
+    const outWidth = Math.round(Math.min(rect.width, maxOutputWidth));
+    return { sx: rect.x, sy: rect.y, sw: rect.width, sh: rect.height, outWidth, outHeight: Math.round(outWidth / CARD_ASPECT) };
 }

@@ -1,0 +1,14 @@
+<p class="question">{{ question() }}</p>
+<div class="options">
+  <button type="button" class="option" (click)="scanChosen.emit()">
+    <mat-icon class="option__icon">document_scanner</mat-icon>
+    <span class="option__title" i18n="@@source.scan.title">Scannen met camera</span>
+    <span class="option__text" i18n="@@source.scan.text">Live in de app, met een kader om je kaart in te plaatsen</span>
+  </button>
+  <button type="button" class="option" (click)="photoChosen.emit()">
+    <mat-icon class="option__icon">add_photo_alternate</mat-icon>
+    <span class="option__title" i18n="@@source.photo.title">Foto nemen of kiezen</span>
+    <span class="option__text" i18n="@@source.photo.text">Met de camera-app van je toestel of een bestaande foto, daarna snij je bij</span>
+  </button>
+</div>
+<input #fileInput type="file" accept="image/*" hidden (change)="onChange(fileInput)">
