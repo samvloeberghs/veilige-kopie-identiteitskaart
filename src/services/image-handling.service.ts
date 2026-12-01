@@ -1,5 +1,6 @@
 import { inject, Injectable, DOCUMENT } from '@angular/core';
 import { CardCrop } from './card-crop';
+import { fitCanvasWidth } from './canvas-limits';
 import { dataUrlToBytes } from './data-url';
 import { Redaction, toPixelRect } from './redaction';
 import { SITE_ORIGIN } from '../i18n/sites';
@@ -60,24 +61,33 @@ export class ImageHandlingService {
      * one watermark over everything. Redactions are painted first, so banner and watermark never reveal them.
      */
     renderCopy(parts: readonly CardPart[], watermarkText: string, descriptiveText: string): HTMLCanvasElement {
-        const width = parts[0].raw.width;
-        const cardsHeight = parts.reduce((height, { raw }) => height + this.#scaledHeight(raw, width), 0);
-        const scale = width / BANNER_DESIGN_WIDTH;
-
-        const { canvas, context } = this.#createCanvas(width, 1);
-        context.font = this.#bannerFont(scale);
-        const bannerLines = this.#wrapLines(context, descriptiveText, width - 2 * BANNER_PADDING * scale);
-        // +1 line for the credit, which is drawn below the reason.
-        const bannerHeight = Math.ceil(((bannerLines.length + 1) * BANNER_LINE_HEIGHT + BANNER_PADDING / 2) * scale);
+        const { canvas, context } = this.#createCanvas(1, 1);
+        // The layout scales with its width: measure it at full width, then shrink it until it fits the canvas limits.
+        let layout = this.#copyLayout(context, parts, parts[0].raw.width, descriptiveText);
+        for (let width = fitCanvasWidth(layout.width, layout.height); width < layout.width; width = fitCanvasWidth(layout.width, layout.height)) {
+            layout = this.#copyLayout(context, parts, width, descriptiveText);
+        }
+        const { width, cardsHeight, bannerHeight, bannerLines, scale } = layout;
 
         // Resizing resets the context state, so the smoothing settings are applied again.
-        canvas.height = cardsHeight + bannerHeight;
+        canvas.width = width;
+        canvas.height = layout.height;
         this.#configure(context);
 
         this.#drawParts(context, parts, width);
         this.#drawBanner(context, bannerLines, width, cardsHeight, bannerHeight, scale);
         this.#drawWatermark(context, canvas.width, canvas.height, watermarkText);
         return canvas;
+    }
+
+    #copyLayout(context: CanvasRenderingContext2D, parts: readonly CardPart[], width: number, descriptiveText: string) {
+        const cardsHeight = parts.reduce((height, { raw }) => height + this.#scaledHeight(raw, width), 0);
+        const scale = width / BANNER_DESIGN_WIDTH;
+        context.font = this.#bannerFont(scale);
+        const bannerLines = this.#wrapLines(context, descriptiveText, width - 2 * BANNER_PADDING * scale);
+        // +1 line for the credit, which is drawn below the reason.
+        const bannerHeight = Math.ceil(((bannerLines.length + 1) * BANNER_LINE_HEIGHT + BANNER_PADDING / 2) * scale);
+        return { width, cardsHeight, bannerHeight, bannerLines, scale, height: cardsHeight + bannerHeight };
     }
 
     toJpegWithExif(canvas: HTMLCanvasElement, description: string): string {
